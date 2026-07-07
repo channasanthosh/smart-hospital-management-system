@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Meet our clinical team of world-class doctors. Filter by speciality department to find the perfect specialist for your medical needs.">
+  <title>Smart Hospital Management System - Doctors</title>
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <!-- CSS Stylesheet -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Navigation Bar -->
+  <nav class="navbar">
+    <div class="container navbar-container">
+      <a href="index.html" class="logo">
+        <i class="fas fa-hospital-user"></i>
+        <span>SmartHospital</span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="departments.html">Departments</a></li>
+        <li><a href="doctors.html" class="active">Doctors</a></li>
+        <li><a href="services.html">Services</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="appointment.html">Book Appointment</a></li>
+      </ul>
+      <div class="nav-actions">
+        <button class="theme-btn" aria-label="Toggle Dark Mode">
+          <i class="fas fa-moon"></i>
+        </button>
+        <a href="patient-login.html" class="btn btn-outline">Portal Login</a>
+        <button class="menu-toggle" aria-label="Toggle Navigation Menu">
+          <i class="fas fa-bars"></i>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Page Header -->
+  <header style="background: linear-gradient(135deg, rgba(15, 118, 110, 0.05) 0%, rgba(37, 99, 235, 0.05) 100%); padding: 50px 0; text-align: center;">
+    <div class="container">
+      <h1 style="font-size: 2.5rem; margin-bottom: 10px;">Our Medical Team</h1>
+      <p style="color: var(--color-text-muted); max-width: 600px; margin: 0 auto;">Meet our highly certified specialists dedicated to bringing you premium clinical outcomes.</p>
+    </div>
+  </header>
+
+  <!-- Filter & Search Controls -->
+  <section class="container" style="margin-top: 40px; margin-bottom: 30px;">
+    <div class="table-header-filters" style="background-color: var(--bg-secondary); padding: 20px; border-radius: var(--border-radius-md); border: 1px solid var(--color-border); box-shadow: var(--shadow-sm);">
+      <div class="search-input-wrapper">
+        <i class="fas fa-search"></i>
+        <input type="text" id="doctor-search" class="form-control" placeholder="Search doctor by name...">
+      </div>
+      <div style="display: flex; gap: 15px; flex-wrap: wrap; width: 100%; max-width: 450px;">
+        <select id="department-filter" class="form-control" style="flex-grow: 1;">
+          <option value="all">All Departments</option>
+          <!-- Loaded dynamically -->
+        </select>
+      </div>
+    </div>
+  </section>
+
+  <!-- Doctors Grid -->
+  <section class="container" style="margin-bottom: 80px;">
+    <div class="doctors-grid" id="doctors-container">
+      <!-- Loaded dynamically -->
+    </div>
+    <div id="no-doctors-found" style="display: none; text-align: center; padding: 40px; color: var(--color-text-muted);">
+      <i class="fas fa-user-md-slash" style="font-size: 3rem; margin-bottom: 15px; display: block;"></i>
+      <p>No medical specialists match your search criteria. Please try another filter.</p>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container footer-grid">
+      <div class="footer-col">
+        <a href="index.html" class="logo" style="color: white; margin-bottom: 20px;">
+          <i class="fas fa-hospital-user" style="color: var(--color-primary);"></i>
+          <span>SmartHospital</span>
+        </a>
+        <p>Smart Hospital is committed to providing outstanding, tech-enabled clinical services. Book, track, and manage your health seamlessly.</p>
+        <div class="social-links">
+          <a href="#"><i class="fab fa-facebook-f"></i></a>
+          <a href="#"><i class="fab fa-twitter"></i></a>
+          <a href="#"><i class="fab fa-linkedin-in"></i></a>
+          <a href="#"><i class="fab fa-instagram"></i></a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h3>Quick Links</h3>
+        <ul class="footer-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="departments.html">Departments</a></li>
+          <li><a href="doctors.html">Doctors</a></li>
+          <li><a href="services.html">Services</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h3>Portals</h3>
+        <ul class="footer-links">
+          <li><a href="patient-login.html">Patient Login</a></li>
+          <li><a href="doctor-login.html">Doctor Login</a></li>
+          <li><a href="admin-login.html">Admin Login</a></li>
+          <li><a href="appointment.html">Book Appointment</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h3>Emergency Info</h3>
+        <ul class="footer-contact">
+          <li>
+            <i class="fas fa-phone-alt"></i>
+            <span id="emergency-phone-footer">+1-800-555-0199</span>
+          </li>
+          <li>
+            <i class="fas fa-envelope"></i>
+            <span id="emergency-email-footer">emergency@smarthospital.com</span>
+          </li>
+          <li>
+            <i class="fas fa-map-marker-alt"></i>
+            <span>102 Medical Parkway, Suite A, Metro City</span>
+          </li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2026 Smart Hospital Management System. All Rights Reserved.</p>
+    </div>
+  </footer>
+
+  <!-- Script Files -->
+  <script src="js/script.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const depts = db.getDepartments();
+      const doctors = db.getDoctors();
+      
+      const deptFilter = document.getElementById("department-filter");
+      const searchInput = document.getElementById("doctor-search");
+      const doctorsGrid = document.getElementById("doctors-container");
+      const noDocsMsg = document.getElementById("no-doctors-found");
+
+      // Load departments in filter dropdown
+      depts.forEach(dept => {
+        const opt = document.createElement("option");
+        opt.value = dept.id;
+        opt.innerText = dept.name;
+        deptFilter.appendChild(opt);
+      });
+
+      // Render function
+      function renderDoctors() {
+        const searchVal = searchInput.value.toLowerCase().trim();
+        const deptVal = deptFilter.value;
+
+        // Filter
+        const filteredDocs = doctors.filter(doc => {
+          const matchesSearch = doc.name.toLowerCase().includes(searchVal) || doc.speciality.toLowerCase().includes(searchVal);
+          const matchesDept = deptVal === "all" || doc.deptId === deptVal;
+          return matchesSearch && matchesDept;
+        });
+
+        // Display
+        if (filteredDocs.length === 0) {
+          doctorsGrid.innerHTML = "";
+          noDocsMsg.style.display = "block";
+        } else {
+          noDocsMsg.style.display = "none";
+          doctorsGrid.innerHTML = filteredDocs.map(doc => {
+            const dept = depts.find(d => d.id === doc.deptId) || { name: "General Medicine" };
+            return `
+              <div class="doctor-card">
+                <div class="doctor-img-box">
+                  <i class="fas fa-user-md"></i>
+                </div>
+                <div class="doctor-info">
+                  <span class="doctor-dept-badge">${dept.name}</span>
+                  <h3>${doc.name}</h3>
+                  <p class="speciality">${doc.speciality} (${doc.room})</p>
+                  <p style="font-size: 0.85rem; color: var(--color-text-muted); margin-bottom: 12px;">
+                    <i class="fas fa-star" style="color: #fbbf24;"></i> ${doc.rating} / 5.0
+                  </p>
+                  <div class="doctor-meta">
+                    <span><i class="far fa-clock"></i> ${doc.timing}</span>
+                  </div>
+                  <a href="appointment.html?docId=${doc.id}" class="btn btn-primary" style="width: 100%; margin-top: 15px; padding: 8px;">Book Consultation</a>
+                </div>
+              </div>
+            `;
+          }).join('');
+        }
+      }
+
+      // Event listeners
+      deptFilter.addEventListener("change", renderDoctors);
+      searchInput.addEventListener("input", renderDoctors);
+
+      // Check query params for instant filters
+      const params = new URLSearchParams(location.search);
+      const preselectDeptId = params.get("deptId");
+      if (preselectDeptId) {
+        deptFilter.value = preselectDeptId;
+      }
+
+      // Initial Render
+      renderDoctors();
+
+      // Load emergency details
+      const contacts = db.getEmergencyContacts();
+      if (contacts) {
+        document.getElementById("emergency-phone-footer").innerText = contacts.phone;
+        document.getElementById("emergency-email-footer").innerText = contacts.email;
+      }
+    });
+  </script>
+</body>
+</html>

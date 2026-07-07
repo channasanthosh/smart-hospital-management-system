@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Access administrator controls for Smart Hospital. Manage doctors, services, departments, and appointment scheduling.">
+  <title>Smart Hospital Management System - Admin Login</title>
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <!-- CSS Stylesheet -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Navigation Bar -->
+  <nav class="navbar">
+    <div class="container navbar-container">
+      <a href="index.html" class="logo">
+        <i class="fas fa-hospital-user"></i>
+        <span>SmartHospital</span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="departments.html">Departments</a></li>
+        <li><a href="doctors.html">Doctors</a></li>
+        <li><a href="services.html">Services</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="appointment.html">Book Appointment</a></li>
+      </ul>
+      <div class="nav-actions">
+        <button class="theme-btn" aria-label="Toggle Dark Mode">
+          <i class="fas fa-moon"></i>
+        </button>
+        <button class="menu-toggle" aria-label="Toggle Navigation Menu">
+          <i class="fas fa-bars"></i>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Login Form Wrapper -->
+  <section class="auth-wrapper">
+    <div class="auth-card">
+      <div class="auth-header">
+        <i class="fas fa-user-shield" style="color: var(--color-accent);"></i>
+        <h2>Admin Management Login</h2>
+        <p>Access statistics, adjust clinics, approve slots, and edit doctors registry.</p>
+      </div>
+      
+      <form id="admin-login-form">
+        <div class="form-group">
+          <label class="form-label" for="admin-email">Admin Email Address</label>
+          <input type="email" id="admin-email" class="form-control" placeholder="admin@smarthospital.com" required>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="admin-password">Management Password</label>
+          <input type="password" id="admin-password" class="form-control" placeholder="••••••••" required>
+        </div>
+        
+        <div class="auth-actions">
+          <label class="checkbox-label">
+            <input type="checkbox"> Remember admin console
+          </label>
+          <a href="#" style="color: var(--color-accent); font-weight: 500;" onclick="showToast('Admin password simulation. Use admin@smarthospital.com / admin123!', 'success')">Reset Console?</a>
+        </div>
+        
+        <button type="submit" class="btn btn-accent" style="width: 100%;">Authenticate Administrator</button>
+      </form>
+      
+      <div class="auth-toggle" style="margin-top: 25px;">
+        <span style="font-size: 0.8rem; display:block; color:var(--color-text-muted);">Admin default log: <strong style="color:var(--color-accent-hover);">admin@smarthospital.com</strong> password: <strong style="color:var(--color-accent-hover);">admin123</strong></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container footer-grid">
+      <div class="footer-col">
+        <a href="index.html" class="logo" style="color: white; margin-bottom: 20px;">
+          <i class="fas fa-hospital-user" style="color: var(--color-primary);"></i>
+          <span>SmartHospital</span>
+        </a>
+        <p>Smart Hospital is committed to providing outstanding, tech-enabled clinical services. Book, track, and manage your health seamlessly.</p>
+        <div class="social-links">
+          <a href="#"><i class="fab fa-facebook-f"></i></a>
+          <a href="#"><i class="fab fa-twitter"></i></a>
+          <a href="#"><i class="fab fa-linkedin-in"></i></a>
+          <a href="#"><i class="fab fa-instagram"></i></a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h3>Quick Links</h3>
+        <ul class="footer-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="departments.html">Departments</a></li>
+          <li><a href="doctors.html">Doctors</a></li>
+          <li><a href="services.html">Services</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h3>Portals</h3>
+        <ul class="footer-links">
+          <li><a href="patient-login.html">Patient Login</a></li>
+          <li><a href="doctor-login.html">Doctor Login</a></li>
+          <li><a href="admin-login.html">Admin Login</a></li>
+          <li><a href="appointment.html">Book Appointment</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h3>Emergency Info</h3>
+        <ul class="footer-contact">
+          <li>
+            <i class="fas fa-phone-alt"></i>
+            <span id="emergency-phone-footer">+1-800-555-0199</span>
+          </li>
+          <li>
+            <i class="fas fa-envelope"></i>
+            <span id="emergency-email-footer">emergency@smarthospital.com</span>
+          </li>
+          <li>
+            <i class="fas fa-map-marker-alt"></i>
+            <span>102 Medical Parkway, Suite A, Metro City</span>
+          </li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2026 Smart Hospital Management System. All Rights Reserved.</p>
+    </div>
+  </footer>
+
+  <!-- Script Files -->
+  <script src="js/script.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const form = document.getElementById("admin-login-form");
+
+      // Check active session
+      const activeSession = db.getLoggedInUser();
+      if (activeSession && activeSession.role === "admin") {
+        location.href = "admin-dashboard.html";
+      }
+
+      form.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const emailVal = document.getElementById("admin-email").value.trim().toLowerCase();
+        const passwordVal = document.getElementById("admin-password").value;
+
+        if (emailVal === "admin@smarthospital.com" && passwordVal === "admin123") {
+          db.setLoggedInUser({ name: "Admin Dashboard", email: "admin@smarthospital.com" }, "admin");
+          showToast("Admin session authenticated. Launching dashboard...", "success");
+          setTimeout(() => {
+            location.href = "admin-dashboard.html";
+          }, 1000);
+        } else {
+          showToast("Admin access unauthorized. Check email and password combinations.", "error");
+        }
+      });
+
+      // Emergency details
+      const contacts = db.getEmergencyContacts();
+      if (contacts) {
+        document.getElementById("emergency-phone-footer").innerText = contacts.phone;
+        document.getElementById("emergency-email-footer").innerText = contacts.email;
+      }
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,990 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Secure management workspace for Smart Hospital Administrators. Control appointments, adjust clinics, manage clinicians, and inspect statistics.">
+  <title>Admin Dashboard - Smart Hospital Management System</title>
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <!-- Chart.js for premium animations/charts -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <!-- CSS Stylesheet -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Dashboard Layout -->
+  <div class="dashboard-layout">
+    
+    <!-- Sidebar Overlay for mobile -->
+    <div class="sidebar-overlay" id="dash-overlay"></div>
+
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar" id="dash-sidebar">
+      <div class="sidebar-header">
+        <a href="index.html" class="logo">
+          <i class="fas fa-hospital-user"></i>
+          <span>SmartHospital</span>
+        </a>
+      </div>
+      
+      <div class="sidebar-user">
+        <div class="sidebar-user-avatar" style="border-color: var(--color-accent); color: var(--color-accent);">A</div>
+        <div class="sidebar-user-info">
+          <h4>Administrator</h4>
+          <p>Console Console Mode</p>
+        </div>
+      </div>
+      
+      <nav class="sidebar-nav">
+        <div class="sidebar-link active" data-target="tab-overview">
+          <i class="fas fa-chart-pie"></i> Control Overview
+        </div>
+        <div class="sidebar-link" data-target="tab-doctors">
+          <i class="fas fa-user-md"></i> Manage Doctors
+        </div>
+        <div class="sidebar-link" data-target="tab-departments">
+          <i class="fas fa-sitemap"></i> Manage Departments
+        </div>
+        <div class="sidebar-link" data-target="tab-appointments">
+          <i class="fas fa-calendar-check"></i> Manage Appointments
+        </div>
+        <div class="sidebar-link" data-target="tab-services">
+          <i class="fas fa-cog"></i> Hospital Settings & Info
+        </div>
+        <div class="sidebar-link" data-target="tab-patients">
+          <i class="fas fa-users"></i> Registered Patients
+        </div>
+      </nav>
+      
+      <div class="sidebar-footer">
+        <div class="sidebar-link" id="btn-logout" style="color: var(--status-rejected-color);">
+          <i class="fas fa-sign-out-alt"></i> Log Out
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Dashboard Area -->
+    <main class="dashboard-main">
+      
+      <!-- Top Action Bar -->
+      <header class="dash-header">
+        <div class="dash-header-title">
+          <h2>Hospital Control Console</h2>
+          <p>Control doctor registries, adjust departments, moderate appointments, and review analytics.</p>
+        </div>
+        <div class="dash-actions">
+          <button class="theme-btn" id="theme-toggler" aria-label="Toggle Dark Mode">
+            <i class="fas fa-moon"></i>
+          </button>
+          <button class="dashboard-header-toggle-btn" id="sidebar-toggle-btn" aria-label="Toggle Sidebar Menu">
+            <i class="fas fa-bars"></i>
+          </button>
+        </div>
+      </header>
+
+      <!-- ==================== TAB 1: CONTROL OVERVIEW ==================== -->
+      <div class="tab-content active" id="tab-overview">
+        <!-- Quick Stats Grid -->
+        <div class="dash-stats-grid">
+          <div class="stat-card">
+            <div class="stat-card-details">
+              <p>Registered Doctors</p>
+              <h3 id="stat-total-docs">0</h3>
+            </div>
+            <div class="stat-card-icon blue"><i class="fas fa-user-md"></i></div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-card-details">
+              <p>Registered Patients</p>
+              <h3 id="stat-total-patients">0</h3>
+            </div>
+            <div class="stat-card-icon green"><i class="fas fa-users"></i></div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-card-details">
+              <p>Total Bookings</p>
+              <h3 id="stat-total-apts">0</h3>
+            </div>
+            <div class="stat-card-icon teal"><i class="far fa-calendar-alt"></i></div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-card-details">
+              <p>Pending Moderation</p>
+              <h3 id="stat-pending-apts">0</h3>
+            </div>
+            <div class="stat-card-icon red"><i class="fas fa-clock"></i></div>
+          </div>
+        </div>
+
+        <!-- Analytical Charts Row -->
+        <div class="dash-content-grid">
+          <div class="dash-section">
+            <h3>Appointments By Specialty Department</h3>
+            <p style="color:var(--color-text-muted); font-size:0.85rem; margin-bottom: 20px;">Breakdown of all registered appointments mapped to clinics.</p>
+            <div class="chart-container">
+              <canvas id="dept-chart"></canvas>
+            </div>
+          </div>
+          
+          <div class="dash-section">
+            <h3>Recent Booking Log</h3>
+            <p style="color:var(--color-text-muted); font-size:0.85rem; margin-bottom: 20px;">Review recent schedules registered globally.</p>
+            <div class="table-responsive" style="max-height: 250px;">
+              <table class="data-table" style="font-size: 0.85rem;">
+                <thead>
+                  <tr>
+                    <th>Patient</th>
+                    <th>Doctor</th>
+                    <th>Date</th>
+                    <th>Status</th>
+                  </tr>
+                </thead>
+                <tbody id="overview-recent-apts-list">
+                  <!-- Loaded via JS -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ==================== TAB 2: MANAGE DOCTORS ==================== -->
+      <div class="tab-content" id="tab-doctors">
+        <div class="dash-section">
+          <div class="table-header-filters">
+            <h3>Doctors Registry</h3>
+            <button class="btn btn-primary" onclick="openDoctorModal()"><i class="fas fa-plus"></i> Add New Doctor</button>
+          </div>
+          <div class="table-header-filters" style="margin-top: 10px;">
+            <div class="search-input-wrapper">
+              <i class="fas fa-search"></i>
+              <input type="text" id="doc-search-admin" class="form-control" placeholder="Search doctor by name...">
+            </div>
+          </div>
+          <div class="table-responsive">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Name</th>
+                  <th>Department</th>
+                  <th>Credentials / Speciality</th>
+                  <th>Timings</th>
+                  <th>Consulting Room</th>
+                  <th>Rating</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="admin-doctors-table">
+                <!-- Dynamically loaded -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- ==================== TAB 3: MANAGE DEPARTMENTS ==================== -->
+      <div class="tab-content" id="tab-departments">
+        <div class="dash-section">
+          <div class="table-header-filters">
+            <h3>Clinic Departments</h3>
+            <button class="btn btn-primary" onclick="openDeptModal()"><i class="fas fa-plus"></i> Add New Department</button>
+          </div>
+          <div class="table-responsive">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Icon</th>
+                  <th>Name</th>
+                  <th>Description</th>
+                  <th>Treats Symptom / Health Issue</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="admin-departments-table">
+                <!-- Dynamically loaded -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- ==================== TAB 4: MANAGE APPOINTMENTS ==================== -->
+      <div class="tab-content" id="tab-appointments">
+        <div class="dash-section">
+          <div class="table-header-filters">
+            <h3>All Global Appointments</h3>
+            <div style="display:flex; gap:10px;">
+              <select id="apt-status-filter" class="form-control" style="width: 180px;">
+                <option value="all">All Statuses</option>
+                <option value="Pending">Pending</option>
+                <option value="Approved">Approved</option>
+                <option value="Completed">Completed</option>
+                <option value="Cancelled">Cancelled</option>
+                <option value="Rejected">Rejected</option>
+              </select>
+            </div>
+          </div>
+          <div class="table-responsive">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Patient Name</th>
+                  <th>Age/Gender</th>
+                  <th>Specialty Dept</th>
+                  <th>Doctor</th>
+                  <th>Date & Time</th>
+                  <th>Status</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="admin-appointments-table">
+                <!-- Dynamically loaded -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- ==================== TAB 5: CLINIC SETTINGS ==================== -->
+      <div class="tab-content" id="tab-services">
+        <div class="dash-content-grid">
+          <!-- Emergency settings -->
+          <div class="dash-section">
+            <h3 style="margin-bottom: 20px;"><i class="fas fa-phone-alt" style="color:var(--status-rejected-color); margin-right:8px;"></i>Emergency Information Settings</h3>
+            <form id="emergency-settings-form">
+              <div class="form-group">
+                <label class="form-label" for="setting-phone">Emergency Phone Line</label>
+                <input type="tel" id="setting-phone" class="form-control" required>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="setting-email">Emergency Email Support</label>
+                <input type="email" id="setting-email" class="form-control" required>
+              </div>
+              <button type="submit" class="btn btn-primary">Save Emergency Settings</button>
+            </form>
+          </div>
+
+          <!-- Services List Settings -->
+          <div class="dash-section">
+            <div class="table-header-filters" style="margin-bottom: 15px;">
+              <h3>Hospital Services</h3>
+              <button class="btn btn-outline" style="padding: 6px 12px; font-size:0.8rem;" onclick="openServiceModal()">Add Service</button>
+            </div>
+            <div class="table-responsive" style="max-height: 300px;">
+              <table class="data-table" style="font-size: 0.85rem;">
+                <thead>
+                  <tr>
+                    <th>Service Name</th>
+                    <th>Cost</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="admin-services-table">
+                  <!-- Loaded via JS -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ==================== TAB 6: REGISTERED PATIENTS ==================== -->
+      <div class="tab-content" id="tab-patients">
+        <div class="dash-section">
+          <div class="table-header-filters">
+            <h3>Registered Patient Registry</h3>
+            <div class="search-input-wrapper">
+              <i class="fas fa-search"></i>
+              <input type="text" id="patient-search-admin" class="form-control" placeholder="Search patients by name or email...">
+            </div>
+          </div>
+          <div class="table-responsive">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Patient Name</th>
+                  <th>Email</th>
+                  <th>Phone</th>
+                  <th>Age/Gender</th>
+                  <th>Medical History Preview</th>
+                </tr>
+              </thead>
+              <tbody id="admin-patients-table">
+                <!-- Dynamically loaded -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+    </main>
+  </div>
+
+  <!-- MODAL: Doctor Add/Edit CRUD -->
+  <div class="modal-overlay" id="doctor-modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3 id="doc-modal-title">Add New Doctor</h3>
+        <button class="modal-close" onclick="closeDoctorModal()">&times;</button>
+      </div>
+      <form id="doctor-crud-form">
+        <div class="modal-body">
+          <input type="hidden" id="doc-crud-id">
+          
+          <div class="form-group">
+            <label class="form-label" for="doc-crud-name">Doctor Name</label>
+            <input type="text" id="doc-crud-name" class="form-control" placeholder="Dr. Sarah Jenkins" required>
+          </div>
+          <div class="form-group row">
+            <div>
+              <label class="form-label" for="doc-crud-email">Email Address</label>
+              <input type="email" id="doc-crud-email" class="form-control" placeholder="sarah@smarthospital.com" required>
+            </div>
+            <div>
+              <label class="form-label" for="doc-crud-password">Access Password</label>
+              <input type="password" id="doc-crud-password" class="form-control" placeholder="password123" required>
+            </div>
+          </div>
+          <div class="form-group row">
+            <div>
+              <label class="form-label" for="doc-crud-dept">Specialty Department</label>
+              <select id="doc-crud-dept" class="form-control" required>
+                <!-- Loaded dynamically -->
+              </select>
+            </div>
+            <div>
+              <label class="form-label" for="doc-crud-spec">Credentials / Speciality Text</label>
+              <input type="text" id="doc-crud-spec" class="form-control" placeholder="Senior Cardiologist" required>
+            </div>
+          </div>
+          <div class="form-group row">
+            <div>
+              <label class="form-label" for="doc-crud-room">Consultation Room</label>
+              <input type="text" id="doc-crud-room" class="form-control" placeholder="301-A" required>
+            </div>
+            <div>
+              <label class="form-label" for="doc-crud-timing">Consultation Hours</label>
+              <input type="text" id="doc-crud-timing" class="form-control" placeholder="09:00 AM - 01:00 PM" required>
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="doc-crud-rating">Default Rating (1.0 - 5.0)</label>
+            <input type="number" id="doc-crud-rating" class="form-control" placeholder="4.9" step="0.1" min="1" max="5" required>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline" onclick="closeDoctorModal()">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save Doctor Profile</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: Department Add/Edit CRUD -->
+  <div class="modal-overlay" id="dept-modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3 id="dept-modal-title">Add Department</h3>
+        <button class="modal-close" onclick="closeDeptModal()">&times;</button>
+      </div>
+      <form id="dept-crud-form">
+        <div class="modal-body">
+          <input type="hidden" id="dept-crud-id">
+          
+          <div class="form-group row">
+            <div>
+              <label class="form-label" for="dept-crud-name">Department Name</label>
+              <input type="text" id="dept-crud-name" class="form-control" placeholder="Cardiology" required>
+            </div>
+            <div>
+              <label class="form-label" for="dept-crud-icon">FontAwesome Icon name</label>
+              <input type="text" id="dept-crud-icon" class="form-control" placeholder="fa-heartbeat" required>
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="dept-crud-issue">Treats Health Issue symptom</label>
+            <input type="text" id="dept-crud-issue" class="form-control" placeholder="heart problems" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="dept-crud-desc">Department Description</label>
+            <textarea id="dept-crud-desc" class="form-control" rows="3" placeholder="Write description details..." required></textarea>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline" onclick="closeDeptModal()">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save Department</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: Service Add/Edit CRUD -->
+  <div class="modal-overlay" id="service-modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3 id="srv-modal-title">Add Service</h3>
+        <button class="modal-close" onclick="closeServiceModal()">&times;</button>
+      </div>
+      <form id="service-crud-form">
+        <div class="modal-body">
+          <input type="hidden" id="srv-crud-id">
+          
+          <div class="form-group">
+            <label class="form-label" for="srv-crud-name">Service Name</label>
+            <input type="text" id="srv-crud-name" class="form-control" placeholder="Diagnostics & Imaging" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="srv-crud-desc">Service Description</label>
+            <input type="text" id="srv-crud-desc" class="form-control" placeholder="Provide description..." required>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="srv-crud-cost">Estimated Price</label>
+            <input type="text" id="srv-crud-cost" class="form-control" placeholder="$120" required>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline" onclick="closeServiceModal()">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save Service</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Script Files -->
+  <script src="js/script.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      // 1. Authenticate check
+      const session = db.getLoggedInUser();
+      if (!session || session.role !== "admin") {
+        location.href = "admin-login.html";
+        return;
+      }
+
+      // Sidebar responsiveness for mobile
+      const sideBarToggleBtn = document.getElementById("sidebar-toggle-btn");
+      const sideBar = document.getElementById("dash-sidebar");
+      const sideOverlay = document.getElementById("dash-overlay");
+
+      sideBarToggleBtn.addEventListener("click", () => {
+        sideBar.classList.add("open");
+        sideOverlay.classList.add("open");
+      });
+
+      sideOverlay.addEventListener("click", () => {
+        sideBar.classList.remove("open");
+        sideOverlay.classList.remove("open");
+      });
+
+      // 2. Tab Navigation logic
+      const sidebarLinks = document.querySelectorAll(".sidebar-nav .sidebar-link");
+      const tabContents = document.querySelectorAll(".tab-content");
+
+      sidebarLinks.forEach(link => {
+        link.addEventListener("click", () => {
+          const targetId = link.getAttribute("data-target");
+          if (!targetId) return;
+
+          sidebarLinks.forEach(l => l.classList.remove("active"));
+          tabContents.forEach(tc => tc.classList.remove("active"));
+
+          link.classList.add("active");
+          const targetTab = document.getElementById(targetId);
+          if (targetTab) targetTab.classList.add("active");
+
+          sideBar.classList.remove("open");
+          sideOverlay.classList.remove("open");
+
+          // Redraw Chart when overview tab is opened
+          if (targetId === "tab-overview") {
+            setTimeout(renderChartStats, 100);
+          }
+        });
+      });
+
+      // Log out
+      document.getElementById("btn-logout").addEventListener("click", () => {
+        db.clearLoggedInUser();
+        showToast("Admin logged out successfully.", "success");
+        setTimeout(() => {
+          location.href = "index.html";
+        }, 1000);
+      });
+
+      // --- CRITICAL DATA POPULATIONS ---
+      let deptChart = null;
+
+      function renderChartStats() {
+        const depts = db.getDepartments();
+        const appointments = db.getAppointments();
+
+        // Calculate appointment counts per department
+        const deptLabels = depts.map(d => d.name);
+        const deptData = depts.map(d => {
+          return appointments.filter(apt => apt.departmentId === d.id).length;
+        });
+
+        // Destroy previous chart instance if exists to avoid overlap
+        if (deptChart) {
+          deptChart.destroy();
+        }
+
+        const ctx = document.getElementById("dept-chart").getContext("2d");
+        
+        // Custom color palette depending on body class (dark/light modes)
+        const textCol = document.body.classList.contains("dark-mode") ? "#94a3b8" : "#64748b";
+        const gridCol = document.body.classList.contains("dark-mode") ? "#334155" : "#e2e8f0";
+
+        deptChart = new Chart(ctx, {
+          type: 'bar',
+          data: {
+            labels: deptLabels,
+            datasets: [{
+              label: 'Appointment Count',
+              data: deptData,
+              backgroundColor: 'rgba(15, 118, 110, 0.65)',
+              borderColor: 'rgba(15, 118, 110, 1)',
+              borderWidth: 1.5,
+              borderRadius: 4
+            }]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+              legend: {
+                display: false
+              }
+            },
+            scales: {
+              y: {
+                beginAtZero: true,
+                grid: {
+                  color: gridCol
+                },
+                ticks: {
+                  color: textCol,
+                  stepSize: 1
+                }
+              },
+              x: {
+                grid: {
+                  display: false
+                },
+                ticks: {
+                  color: textCol
+                }
+              }
+            }
+          }
+        });
+      }
+
+      function refreshData() {
+        const depts = db.getDepartments();
+        const doctors = db.getDoctors();
+        const patients = db.getPatients();
+        const appointments = db.getAppointments();
+        const services = db.getServices();
+        const contact = db.getEmergencyContacts();
+
+        // Stats card display
+        document.getElementById("stat-total-docs").innerText = doctors.length;
+        document.getElementById("stat-total-patients").innerText = patients.length;
+        document.getElementById("stat-total-apts").innerText = appointments.length;
+        document.getElementById("stat-pending-apts").innerText = appointments.filter(a => a.status === "Pending").length;
+
+        // Populate recent booking log in overview
+        const recentList = [...appointments].reverse().slice(0, 5);
+        document.getElementById("overview-recent-apts-list").innerHTML = recentList.map(a => `
+          <tr>
+            <td><strong>${a.patientName}</strong></td>
+            <td>${a.doctorName}</td>
+            <td>${a.date}</td>
+            <td><span class="badge ${a.status === 'Approved' ? 'badge-approved' : (a.status === 'Pending' ? 'badge-pending' : (a.status === 'Completed' ? 'badge-completed' : 'badge-rejected'))}">${a.status}</span></td>
+          </tr>
+        `).join('');
+
+        // Populate Doctors Table (filtered by search)
+        const docSearchVal = document.getElementById("doc-search-admin").value.toLowerCase().trim();
+        const filteredDocs = doctors.filter(d => d.name.toLowerCase().includes(docSearchVal) || d.speciality.toLowerCase().includes(docSearchVal));
+        
+        document.getElementById("admin-doctors-table").innerHTML = filteredDocs.map(d => {
+          const dept = depts.find(dp => dp.id === d.deptId) || { name: "General Medicine" };
+          return `
+            <tr>
+              <td><strong>${d.name}</strong><br><span style="font-size:0.75rem; color:var(--color-text-muted);">${d.email}</span></td>
+              <td>${dept.name}</td>
+              <td>${d.speciality}</td>
+              <td>${d.timing}</td>
+              <td>Room ${d.room}</td>
+              <td><i class="fas fa-star" style="color:#fbbf24;"></i> ${d.rating}</td>
+              <td>
+                <div style="display:flex; gap:5px;">
+                  <button class="btn btn-outline" style="padding: 4px 8px; font-size:0.75rem;" onclick="openDoctorModal('${d.id}')" title="Edit Doctor"><i class="fas fa-edit"></i></button>
+                  <button class="btn btn-danger" style="padding: 4px 8px; font-size:0.75rem;" onclick="deleteDoctor('${d.id}')" title="Delete Doctor"><i class="fas fa-trash-alt"></i></button>
+                </div>
+              </td>
+            </tr>
+          `;
+        }).join('');
+
+        // Populate Departments Table
+        document.getElementById("admin-departments-table").innerHTML = depts.map(d => `
+          <tr>
+            <td><i class="fas ${d.icon || 'fa-stethoscope'}" style="font-size:1.4rem; color:var(--color-primary);"></i></td>
+            <td><strong>${d.name}</strong></td>
+            <td>${d.description}</td>
+            <td>${d.issue}</td>
+            <td>
+              <div style="display:flex; gap:5px;">
+                <button class="btn btn-outline" style="padding: 4px 8px; font-size:0.75rem;" onclick="openDeptModal('${d.id}')" title="Edit Department"><i class="fas fa-edit"></i></button>
+                <button class="btn btn-danger" style="padding: 4px 8px; font-size:0.75rem;" onclick="deleteDept('${d.id}')" title="Delete Department"><i class="fas fa-trash-alt"></i></button>
+              </div>
+            </td>
+          </tr>
+        `).join('');
+
+        // Populate Appointments Table with filtering
+        const aptFilterVal = document.getElementById("apt-status-filter").value;
+        const filteredApts = appointments.filter(a => aptFilterVal === "all" || a.status === aptFilterVal);
+        
+        document.getElementById("admin-appointments-table").innerHTML = [...filteredApts].reverse().map(a => {
+          let badgeClass = "badge-pending";
+          if (a.status === "Approved") badgeClass = "badge-approved";
+          if (a.status === "Rejected" || a.status === "Cancelled") badgeClass = "badge-rejected";
+          if (a.status === "Completed") badgeClass = "badge-completed";
+
+          let actionButtons = "";
+          if (a.status === "Pending") {
+            actionButtons = `
+              <button class="btn btn-accent" style="padding: 4px 8px; font-size:0.75rem;" onclick="updateAptStatus('${a.id}', 'Approved')" title="Approve"><i class="fas fa-check"></i></button>
+              <button class="btn btn-danger" style="padding: 4px 8px; font-size:0.75rem;" onclick="updateAptStatus('${a.id}', 'Rejected')" title="Reject"><i class="fas fa-times"></i></button>
+            `;
+          } else if (a.status === "Approved") {
+            actionButtons = `
+              <button class="btn btn-danger" style="padding: 4px 8px; font-size:0.75rem;" onclick="updateAptStatus('${a.id}', 'Cancelled')" title="Cancel Appointment"><i class="fas fa-ban"></i></button>
+            `;
+          } else {
+            actionButtons = `<span style="font-size:0.8rem; color:var(--color-text-muted);">Locked</span>`;
+          }
+
+          return `
+            <tr>
+              <td><strong>${a.id}</strong></td>
+              <td>${a.patientName}</td>
+              <td>${a.age} / ${a.gender}</td>
+              <td>${a.departmentName}</td>
+              <td>${a.doctorName}</td>
+              <td>${a.date} @ ${a.time}</td>
+              <td><span class="badge ${badgeClass}">${a.status}</span></td>
+              <td>
+                <div style="display:flex; gap:5px;">
+                  ${actionButtons}
+                </div>
+              </td>
+            </tr>
+          `;
+        }).join('');
+
+        // Populate Settings Form
+        if (contact) {
+          document.getElementById("setting-phone").value = contact.phone;
+          document.getElementById("setting-email").value = contact.email;
+        }
+
+        // Populate Services settings
+        document.getElementById("admin-services-table").innerHTML = services.map(s => `
+          <tr>
+            <td><strong>${s.name}</strong><br><span style="font-size:0.75rem; color:var(--color-text-muted);">${s.description}</span></td>
+            <td><strong>${s.cost}</strong></td>
+            <td>
+              <div style="display:flex; gap:5px;">
+                <button class="btn btn-outline" style="padding: 4px 8px; font-size:0.75rem;" onclick="openServiceModal('${s.id}')" title="Edit Service"><i class="fas fa-edit"></i></button>
+                <button class="btn btn-danger" style="padding: 4px 8px; font-size:0.75rem;" onclick="deleteService('${s.id}')" title="Delete Service"><i class="fas fa-trash-alt"></i></button>
+              </div>
+            </td>
+          </tr>
+        `).join('');
+
+        // Populate Registered Patients Table
+        const patientSearchVal = document.getElementById("patient-search-admin").value.toLowerCase().trim();
+        const filteredPatients = patients.filter(p => p.name.toLowerCase().includes(patientSearchVal) || p.email.toLowerCase().includes(patientSearchVal));
+        
+        document.getElementById("admin-patients-table").innerHTML = filteredPatients.map(p => `
+          <tr>
+            <td><strong>${p.id}</strong></td>
+            <td>${p.name}</td>
+            <td>${p.email}</td>
+            <td>${p.phone || '--'}</td>
+            <td>${p.age || '--'} Yrs / ${p.gender || '--'}</td>
+            <td><span style="font-size:0.85rem; color:var(--color-text-muted); font-style:italic;">${(p.medicalHistory || []).join(', ') || 'No records listed'}</span></td>
+          </tr>
+        `).join('');
+      }
+
+      // --- APPOINTMENTS MANAGEMENT ACTION ---
+      window.updateAptStatus = function(aptId, nextStatus) {
+        if (!confirm(`Are you sure you want to change status to ${nextStatus.toUpperCase()}?`)) return;
+        const appointments = db.getAppointments();
+        const idx = appointments.findIndex(a => a.id === aptId);
+        if (idx !== -1) {
+          appointments[idx].status = nextStatus;
+          db.saveAppointments(appointments);
+          showToast(`Appointment status updated to ${nextStatus}`, "success");
+          refreshData();
+          renderChartStats();
+        }
+      };
+
+      // --- CRUD DOCTORS MANAGEMENT ---
+      const docModal = document.getElementById("doctor-modal");
+      const docForm = document.getElementById("doctor-crud-form");
+      
+      window.openDoctorModal = function(docId = null) {
+        const depts = db.getDepartments();
+        const docDeptSelect = document.getElementById("doc-crud-dept");
+        docDeptSelect.innerHTML = depts.map(dp => `<option value="${dp.id}">${dp.name}</option>`).join('');
+
+        if (docId) {
+          // Edit mode
+          const doc = db.getDoctors().find(d => d.id === docId);
+          if (doc) {
+            document.getElementById("doc-modal-title").innerText = "Edit Doctor Registry";
+            document.getElementById("doc-crud-id").value = doc.id;
+            document.getElementById("doc-crud-name").value = doc.name;
+            document.getElementById("doc-crud-email").value = doc.email;
+            document.getElementById("doc-crud-password").value = doc.password;
+            docDeptSelect.value = doc.deptId;
+            document.getElementById("doc-crud-spec").value = doc.speciality;
+            document.getElementById("doc-crud-room").value = doc.room;
+            document.getElementById("doc-crud-timing").value = doc.timing;
+            document.getElementById("doc-crud-rating").value = doc.rating;
+          }
+        } else {
+          // Add mode
+          document.getElementById("doc-modal-title").innerText = "Add New Doctor";
+          docForm.reset();
+          document.getElementById("doc-crud-id").value = "";
+        }
+        docModal.classList.add("open");
+      };
+
+      window.closeDoctorModal = function() {
+        docModal.classList.remove("open");
+      };
+
+      docForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const docId = document.getElementById("doc-crud-id").value;
+        const doctors = db.getDoctors();
+
+        const docData = {
+          name: document.getElementById("doc-crud-name").value.trim(),
+          email: document.getElementById("doc-crud-email").value.trim().toLowerCase(),
+          password: document.getElementById("doc-crud-password").value,
+          deptId: document.getElementById("doc-crud-dept").value,
+          speciality: document.getElementById("doc-crud-spec").value.trim(),
+          room: document.getElementById("doc-crud-room").value.trim(),
+          timing: document.getElementById("doc-crud-timing").value.trim(),
+          rating: parseFloat(document.getElementById("doc-crud-rating").value) || 5.0
+        };
+
+        if (docId) {
+          // Update
+          const idx = doctors.findIndex(d => d.id === docId);
+          if (idx !== -1) {
+            doctors[idx] = { id: docId, ...docData };
+            db.saveDoctors(doctors);
+            showToast("Doctor registry updated.", "success");
+          }
+        } else {
+          // Add
+          const newDoc = {
+            id: `doc-${Date.now()}`,
+            ...docData
+          };
+          doctors.push(newDoc);
+          db.saveDoctors(doctors);
+          showToast("New Doctor added successfully.", "success");
+        }
+
+        closeDoctorModal();
+        refreshData();
+      });
+
+      window.deleteDoctor = function(docId) {
+        if (!confirm("Are you sure you want to delete this doctor from database registries?")) return;
+        const doctors = db.getDoctors();
+        const filtered = doctors.filter(d => d.id !== docId);
+        db.saveDoctors(filtered);
+        showToast("Doctor registry deleted.", "success");
+        refreshData();
+      };
+
+      // --- CRUD DEPARTMENTS MANAGEMENT ---
+      const deptModal = document.getElementById("dept-modal");
+      const deptForm = document.getElementById("dept-crud-form");
+
+      window.openDeptModal = function(deptId = null) {
+        if (deptId) {
+          const dept = db.getDepartments().find(dp => dp.id === deptId);
+          if (dept) {
+            document.getElementById("dept-modal-title").innerText = "Edit Department";
+            document.getElementById("dept-crud-id").value = dept.id;
+            document.getElementById("dept-crud-name").value = dept.name;
+            document.getElementById("dept-crud-icon").value = dept.icon;
+            document.getElementById("dept-crud-issue").value = dept.issue;
+            document.getElementById("dept-crud-desc").value = dept.description;
+          }
+        } else {
+          document.getElementById("dept-modal-title").innerText = "Add New Department";
+          deptForm.reset();
+          document.getElementById("dept-crud-id").value = "";
+        }
+        deptModal.classList.add("open");
+      };
+
+      window.closeDeptModal = function() {
+        deptModal.classList.remove("open");
+      };
+
+      deptForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const deptId = document.getElementById("dept-crud-id").value;
+        const depts = db.getDepartments();
+
+        const deptData = {
+          name: document.getElementById("dept-crud-name").value.trim(),
+          icon: document.getElementById("dept-crud-icon").value.trim(),
+          issue: document.getElementById("dept-crud-issue").value.trim(),
+          description: document.getElementById("dept-crud-desc").value.trim()
+        };
+
+        if (deptId) {
+          const idx = depts.findIndex(dp => dp.id === deptId);
+          if (idx !== -1) {
+            depts[idx] = { id: deptId, ...deptData };
+            db.saveDepartments(depts);
+            showToast("Department updated.", "success");
+          }
+        } else {
+          const newDept = {
+            id: `dept-${Date.now()}`,
+            ...deptData
+          };
+          depts.push(newDept);
+          db.saveDepartments(depts);
+          showToast("New Department registered.", "success");
+        }
+
+        closeDeptModal();
+        refreshData();
+        renderChartStats();
+      });
+
+      window.deleteDept = function(deptId) {
+        if (!confirm("Deleting this department will mismatch doctors assigned to it. Proceed?")) return;
+        const depts = db.getDepartments();
+        const filtered = depts.filter(dp => dp.id !== deptId);
+        db.saveDepartments(filtered);
+        showToast("Department deleted.", "success");
+        refreshData();
+        renderChartStats();
+      };
+
+      // --- SETTINGS (EMERGENCY INFO & SERVICES) ---
+      const emgForm = document.getElementById("emergency-settings-form");
+      emgForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const phoneVal = document.getElementById("setting-phone").value.trim();
+        const emailVal = document.getElementById("setting-email").value.trim();
+
+        db.saveEmergencyContacts({ phone: phoneVal, email: emailVal });
+        showToast("Hospital emergency contacts saved globally.", "success");
+        refreshData();
+      });
+
+      // CRUD Services
+      const srvModal = document.getElementById("service-modal");
+      const srvForm = document.getElementById("service-crud-form");
+
+      window.openServiceModal = function(srvId = null) {
+        if (srvId) {
+          const srv = db.getServices().find(s => s.id === srvId);
+          if (srv) {
+            document.getElementById("srv-modal-title").innerText = "Edit Service";
+            document.getElementById("srv-crud-id").value = srv.id;
+            document.getElementById("srv-crud-name").value = srv.name;
+            document.getElementById("srv-crud-desc").value = srv.description;
+            document.getElementById("srv-crud-cost").value = srv.cost;
+          }
+        } else {
+          document.getElementById("srv-modal-title").innerText = "Add New Service";
+          srvForm.reset();
+          document.getElementById("srv-crud-id").value = "";
+        }
+        srvModal.classList.add("open");
+      };
+
+      window.closeServiceModal = function() {
+        srvModal.classList.remove("open");
+      };
+
+      srvForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const srvId = document.getElementById("srv-crud-id").value;
+        const services = db.getServices();
+
+        const srvData = {
+          name: document.getElementById("srv-crud-name").value.trim(),
+          description: document.getElementById("srv-crud-desc").value.trim(),
+          cost: document.getElementById("srv-crud-cost").value.trim()
+        };
+
+        if (srvId) {
+          const idx = services.findIndex(s => s.id === srvId);
+          if (idx !== -1) {
+            services[idx] = { id: srvId, ...srvData };
+            db.saveServices(services);
+            showToast("Hospital service updated.", "success");
+          }
+        } else {
+          const newSrv = {
+            id: `srv-${Date.now()}`,
+            ...srvData
+          };
+          services.push(newSrv);
+          db.saveServices(services);
+          showToast("New service added.", "success");
+        }
+
+        closeServiceModal();
+        refreshData();
+      });
+
+      window.deleteService = function(srvId) {
+        if (!confirm("Remove this medical service from standard lists?")) return;
+        const services = db.getServices();
+        const filtered = services.filter(s => s.id !== srvId);
+        db.saveServices(filtered);
+        showToast("Service deleted.", "success");
+        refreshData();
+      };
+
+      // Hook searches / filter changes
+      document.getElementById("doc-search-admin").addEventListener("input", refreshData);
+      document.getElementById("apt-status-filter").addEventListener("change", refreshData);
+      document.getElementById("patient-search-admin").addEventListener("input", refreshData);
+
+      // --- INITIAL LOAD ---
+      refreshData();
+      renderChartStats();
+    });
+  </script>
+</body>
+</html>

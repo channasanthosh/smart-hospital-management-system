@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Book an appointment at Smart Hospital. Select symptoms to find the matching specialists instantly. Download clinical receipts.">
+  <title>Smart Hospital Management System - Book Appointment</title>
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <!-- CSS Stylesheet -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Navigation Bar -->
+  <nav class="navbar">
+    <div class="container navbar-container">
+      <a href="index.html" class="logo">
+        <i class="fas fa-hospital-user"></i>
+        <span>SmartHospital</span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="departments.html">Departments</a></li>
+        <li><a href="doctors.html">Doctors</a></li>
+        <li><a href="services.html">Services</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="appointment.html" class="active">Book Appointment</a></li>
+      </ul>
+      <div class="nav-actions">
+        <button class="theme-btn" aria-label="Toggle Dark Mode">
+          <i class="fas fa-moon"></i>
+        </button>
+        <a href="patient-login.html" class="btn btn-outline">Portal Login</a>
+        <button class="menu-toggle" aria-label="Toggle Navigation Menu">
+          <i class="fas fa-bars"></i>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Page Header -->
+  <header style="background: linear-gradient(135deg, rgba(15, 118, 110, 0.05) 0%, rgba(37, 99, 235, 0.05) 100%); padding: 50px 0; text-align: center;">
+    <div class="container">
+      <h1 style="font-size: 2.5rem; margin-bottom: 10px;">Book An Appointment</h1>
+      <p style="color: var(--color-text-muted); max-width: 600px; margin: 0 auto;">Select symptoms or select your preferred doctor and clinic timings directly.</p>
+    </div>
+  </header>
+
+  <!-- Booking Form Section -->
+  <section class="container" style="padding: 60px 0;">
+    <div class="auth-wrapper" style="min-height: auto; padding: 0;">
+      <div class="auth-card" style="max-width: 720px; padding: 40px;">
+        <div class="auth-header">
+          <i class="far fa-calendar-check" style="color: var(--color-primary);"></i>
+          <h2>Appointment Scheduling</h2>
+          <p>Provide details below. Selected symptoms will match you with target departments.</p>
+        </div>
+
+        <form id="appointment-form">
+          <!-- Session Prefill Check Note -->
+          <div id="login-prefill-note" style="display:none; padding:10px 15px; margin-bottom:20px; background-color: rgba(16, 185, 129, 0.08); color: var(--color-accent-hover); font-size: 0.85rem; border-radius: var(--border-radius-sm); border: 1px solid rgba(16, 185, 129, 0.2);">
+            <i class="fas fa-user-check"></i> You are logged in. Personal details have been filled automatically.
+          </div>
+
+          <div class="form-group row">
+            <div>
+              <label class="form-label" for="pt-name">Patient Full Name</label>
+              <input type="text" id="pt-name" class="form-control" placeholder="Mark Harrison" required>
+            </div>
+            <div>
+              <label class="form-label" for="pt-phone">Phone Number</label>
+              <input type="tel" id="pt-phone" class="form-control" placeholder="555-0144" required>
+            </div>
+          </div>
+
+          <div class="form-group row">
+            <div>
+              <label class="form-label" for="pt-age">Age (Years)</label>
+              <input type="number" id="pt-age" class="form-control" placeholder="34" min="1" max="120" required>
+            </div>
+            <div>
+              <label class="form-label" for="pt-gender">Gender</label>
+              <select id="pt-gender" class="form-control" required>
+                <option value="" disabled selected>Select Gender</option>
+                <option value="Male">Male</option>
+                <option value="Female">Female</option>
+                <option value="Other">Other</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Symptoms selector & Suggest engine -->
+          <div class="form-group">
+            <label class="form-label" for="pt-issue">Select Health Problem / Symptoms</label>
+            <select id="pt-issue" class="form-control" required>
+              <option value="" disabled selected>-- Select symptoms to auto-match department --</option>
+              <option value="heart problems">Heart problems / Chest pain (Cardiology)</option>
+              <option value="brain and nerve issues">Brain and nerve issues / Seizures (Neurology)</option>
+              <option value="bone and joint problems">Bone & Joint problems / Fractures (Orthopedics)</option>
+              <option value="skin problems">Skin problems / Rashes / Acne (Dermatology)</option>
+              <option value="children health">Children health / Pediatric checks (Pediatrics)</option>
+              <option value="women health">Women health / Pregnancy care (Gynecology)</option>
+              <option value="ear, nose, throat">Ear, Nose, Throat issues / Sinuses (ENT)</option>
+              <option value="eye problems">Eye problems / Vision testing (Ophthalmology)</option>
+              <option value="dental problems">Dental problems / Toothache / Braces (Dentistry)</option>
+              <option value="fever, cold, common illness">Fever, cold, common illness / General checkup (General Medicine)</option>
+            </select>
+          </div>
+
+          <div class="form-group row">
+            <div>
+              <label class="form-label" for="pt-dept">Suggested Department</label>
+              <select id="pt-dept" class="form-control" required>
+                <option value="" disabled selected>Choose symptoms first</option>
+                <!-- Loaded via symptom check -->
+              </select>
+            </div>
+            <div>
+              <label class="form-label" for="pt-doctor">Assigned Specialist</label>
+              <select id="pt-doctor" class="form-control" required>
+                <option value="" disabled selected>Choose department first</option>
+                <!-- Loaded via symptom check -->
+              </select>
+            </div>
+          </div>
+
+          <div class="form-group row">
+            <div>
+              <label class="form-label" for="pt-date">Appointment Date</label>
+              <input type="date" id="pt-date" class="form-control" required>
+            </div>
+            <div>
+              <label class="form-label" for="pt-time">Preferred Slot Time</label>
+              <select id="pt-time" class="form-control" required>
+                <option value="" disabled selected>Select Slot</option>
+                <option value="09:00 AM">09:00 AM</option>
+                <option value="09:30 AM">09:30 AM</option>
+                <option value="10:00 AM">10:00 AM</option>
+                <option value="10:30 AM">10:30 AM</option>
+                <option value="11:00 AM">11:00 AM</option>
+                <option value="11:30 AM">11:30 AM</option>
+                <option value="02:00 PM">02:00 PM</option>
+                <option value="02:30 PM">02:30 PM</option>
+                <option value="03:00 PM">03:00 PM</option>
+                <option value="03:30 PM">03:30 PM</option>
+                <option value="04:00 PM">04:00 PM</option>
+                <option value="04:30 PM">04:30 PM</option>
+              </select>
+            </div>
+          </div>
+
+          <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 10px;">Confirm & Book Appointment</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Styled Confirmation Receipt Modal -->
+  <div class="modal-overlay" id="receipt-modal">
+    <div class="modal-content" style="max-width: 550px;">
+      <div class="modal-header">
+        <h3><i class="fas fa-check-circle" style="color: var(--color-accent); margin-right: 8px;"></i>Appointment Confirmed</h3>
+        <button class="modal-close" id="close-receipt-modal">&times;</button>
+      </div>
+      <div class="modal-body">
+        <p style="color: var(--color-text-muted); font-size: 0.9rem; text-align: center; margin-bottom: 20px;">Your scheduling request has been registered. Below is your booking receipt.</p>
+        
+        <!-- Printable Receipt Box -->
+        <div class="receipt-box" id="printable-receipt">
+          <div class="receipt-header">
+            <h3>SMART CLINICAL HOSPITAL</h3>
+            <p>102 Medical Parkway, Metro City</p>
+            <p>Receipt Date: <span id="rc-receipt-date">--</span></p>
+          </div>
+          
+          <div class="receipt-row">
+            <span><strong>Receipt ID:</strong></span>
+            <span id="rc-id">HMS-xxxx</span>
+          </div>
+          <div class="receipt-row">
+            <span><strong>Patient Name:</strong></span>
+            <span id="rc-name">--</span>
+          </div>
+          <div class="receipt-row">
+            <span><strong>Age/Gender:</strong></span>
+            <span id="rc-age-gender">--</span>
+          </div>
+          <div class="receipt-row">
+            <span><strong>Phone:</strong></span>
+            <span id="rc-phone">--</span>
+          </div>
+          <hr style="border: 0; border-top: 1px dashed #ccc; margin: 10px 0;">
+          <div class="receipt-row">
+            <span><strong>Symptom Check:</strong></span>
+            <span id="rc-issue">--</span>
+          </div>
+          <div class="receipt-row">
+            <span><strong>Department:</strong></span>
+            <span id="rc-dept">--</span>
+          </div>
+          <div class="receipt-row">
+            <span><strong>Specialist:</strong></span>
+            <span id="rc-doctor">--</span>
+          </div>
+          <div class="receipt-row">
+            <span><strong>Date & Time:</strong></span>
+            <span id="rc-schedule">--</span>
+          </div>
+          
+          <div class="receipt-total">
+            <span>Registration Fee:</span>
+            <span>$50.00</span>
+          </div>
+          <div class="receipt-header" style="border:none; margin-top:20px; font-size:0.8rem; padding-bottom:0;">
+            <p>Status: PENDING ADMIN APPROVAL</p>
+            <p>Thank you for choosing Smart Hospital!</p>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-outline" id="btn-download-receipt"><i class="fas fa-file-download"></i> Download Receipt</button>
+        <button class="btn btn-primary" id="btn-print-receipt"><i class="fas fa-print"></i> Print Receipt</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container footer-grid">
+      <div class="footer-col">
+        <a href="index.html" class="logo" style="color: white; margin-bottom: 20px;">
+          <i class="fas fa-hospital-user" style="color: var(--color-primary);"></i>
+          <span>SmartHospital</span>
+        </a>
+        <p>Smart Hospital is committed to providing outstanding, tech-enabled clinical services. Book, track, and manage your health seamlessly.</p>
+        <div class="social-links">
+          <a href="#"><i class="fab fa-facebook-f"></i></a>
+          <a href="#"><i class="fab fa-twitter"></i></a>
+          <a href="#"><i class="fab fa-linkedin-in"></i></a>
+          <a href="#"><i class="fab fa-instagram"></i></a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h3>Quick Links</h3>
+        <ul class="footer-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="departments.html">Departments</a></li>
+          <li><a href="doctors.html">Doctors</a></li>
+          <li><a href="services.html">Services</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h3>Portals</h3>
+        <ul class="footer-links">
+          <li><a href="patient-login.html">Patient Login</a></li>
+          <li><a href="doctor-login.html">Doctor Login</a></li>
+          <li><a href="admin-login.html">Admin Login</a></li>
+          <li><a href="appointment.html">Book Appointment</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h3>Emergency Info</h3>
+        <ul class="footer-contact">
+          <li>
+            <i class="fas fa-phone-alt"></i>
+            <span id="emergency-phone-footer">+1-800-555-0199</span>
+          </li>
+          <li>
+            <i class="fas fa-envelope"></i>
+            <span id="emergency-email-footer">emergency@smarthospital.com</span>
+          </li>
+          <li>
+            <i class="fas fa-map-marker-alt"></i>
+            <span>102 Medical Parkway, Suite A, Metro City</span>
+          </li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2026 Smart Hospital Management System. All Rights Reserved.</p>
+    </div>
+  </footer>
+
+  <!-- Script Files -->
+  <script src="js/script.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const form = document.getElementById("appointment-form");
+      const issueSelect = document.getElementById("pt-issue");
+      const deptSelect = document.getElementById("pt-dept");
+      const doctorSelect = document.getElementById("pt-doctor");
+      
+      const receiptModal = document.getElementById("receipt-modal");
+      const closeReceiptBtn = document.getElementById("close-receipt-modal");
+      
+      // Prevent past dates in input
+      const today = new Date().toISOString().split("T")[0];
+      document.getElementById("pt-date").setAttribute("min", today);
+
+      // Check for current logged in patient session to prefill
+      const session = db.getLoggedInUser();
+      if (session && session.role === "patient") {
+        document.getElementById("login-prefill-note").style.display = "block";
+        document.getElementById("pt-name").value = session.user.name;
+        document.getElementById("pt-phone").value = session.user.phone || "";
+        document.getElementById("pt-age").value = session.user.age || "";
+        document.getElementById("pt-gender").value = session.user.gender || "";
+      }
+
+      // Handle symptom changes & match departments/doctors
+      function handleSymptomChange() {
+        const selectedIssue = issueSelect.value;
+        const suggestion = suggestDepartmentAndDoctor(selectedIssue);
+        
+        if (suggestion) {
+          // Fill Suggested Department
+          deptSelect.innerHTML = `<option value="${suggestion.department.id}">${suggestion.department.name}</option>`;
+          deptSelect.value = suggestion.department.id;
+
+          // Fill Doctors
+          if (suggestion.doctors.length === 0) {
+            doctorSelect.innerHTML = `<option value="" disabled>No specialist currently in this department</option>`;
+          } else {
+            doctorSelect.innerHTML = suggestion.doctors.map(doc => `
+              <option value="${doc.id}">${doc.name} (${doc.speciality})</option>
+            `).join('');
+          }
+        }
+      }
+
+      issueSelect.addEventListener("change", handleSymptomChange);
+
+      // Handle direct links with search params (e.g. ?issue=heart%20problems or ?docId=doc-1)
+      const params = new URLSearchParams(location.search);
+      const urlIssue = params.get("issue");
+      const urlDocId = params.get("docId");
+
+      if (urlIssue) {
+        issueSelect.value = urlIssue;
+        handleSymptomChange();
+      } else if (urlDocId) {
+        // Pre-select doctor and their corresponding department
+        const doc = db.getDoctors().find(d => d.id === urlDocId);
+        if (doc) {
+          const dept = db.getDepartments().find(dp => dp.id === doc.deptId);
+          if (dept) {
+            issueSelect.value = dept.issue;
+            handleSymptomChange();
+            doctorSelect.value = doc.id;
+          }
+        }
+      }
+
+      // Handle Booking Submission
+      let currentReceiptData = null;
+
+      form.addEventListener("submit", (e) => {
+        e.preventDefault();
+
+        const sessionUser = db.getLoggedInUser();
+        const ptId = (sessionUser && sessionUser.role === "patient") ? sessionUser.user.id : `guest-${Date.now()}`;
+
+        const depts = db.getDepartments();
+        const doctors = db.getDoctors();
+        const selectedDept = depts.find(d => d.id === deptSelect.value);
+        const selectedDoc = doctors.find(doc => doc.id === doctorSelect.value);
+
+        const newAppointment = {
+          id: `apt-${Math.floor(100 + Math.random() * 900)}`,
+          patientId: ptId,
+          patientName: document.getElementById("pt-name").value,
+          age: parseInt(document.getElementById("pt-age").value),
+          gender: document.getElementById("pt-gender").value,
+          phone: document.getElementById("pt-phone").value,
+          healthIssue: issueSelect.value,
+          departmentId: deptSelect.value,
+          departmentName: selectedDept ? selectedDept.name : "General Medicine",
+          doctorId: doctorSelect.value,
+          doctorName: selectedDoc ? selectedDoc.name : "Assigned Practitioner",
+          date: document.getElementById("pt-date").value,
+          time: document.getElementById("pt-time").value,
+          status: "Pending",
+          diagnosis: "",
+          prescription: ""
+        };
+
+        // Save appointment in LocalStorage
+        const appointments = db.getAppointments();
+        appointments.push(newAppointment);
+        db.saveAppointments(appointments);
+
+        // Populate receipt modal fields
+        document.getElementById("rc-receipt-date").innerText = new Date().toLocaleDateString();
+        document.getElementById("rc-id").innerText = newAppointment.id.toUpperCase();
+        document.getElementById("rc-name").innerText = newAppointment.patientName;
+        document.getElementById("rc-age-gender").innerText = `${newAppointment.age} Yrs / ${newAppointment.gender}`;
+        document.getElementById("rc-phone").innerText = newAppointment.phone;
+        document.getElementById("rc-issue").innerText = newAppointment.healthIssue;
+        document.getElementById("rc-dept").innerText = newAppointment.departmentName;
+        document.getElementById("rc-doctor").innerText = newAppointment.doctorName;
+        document.getElementById("rc-schedule").innerText = `${newAppointment.date} @ ${newAppointment.time}`;
+
+        currentReceiptData = newAppointment;
+
+        // Open modal
+        receiptModal.classList.add("open");
+        showToast("Your appointment was successfully registered!", "success");
+        form.reset();
+        deptSelect.innerHTML = '<option value="" disabled selected>Choose symptoms first</option>';
+        doctorSelect.innerHTML = '<option value="" disabled selected>Choose department first</option>';
+      });
+
+      // Close modal
+      closeReceiptBtn.addEventListener("click", () => {
+        receiptModal.classList.remove("open");
+      });
+
+      // Print Receipt
+      document.getElementById("btn-print-receipt").addEventListener("click", () => {
+        const printContent = document.getElementById("printable-receipt").innerHTML;
+        const originalContent = document.body.innerHTML;
+        
+        // Open printing overlay window
+        const win = window.open("", "_blank");
+        win.document.write(`
+          <html>
+            <head>
+              <title>Print Receipt</title>
+              <style>
+                body { font-family: monospace; padding: 40px; text-align: left; }
+                .receipt-box { border: 2px dashed #333; padding: 25px; max-width: 500px; margin: 0 auto; }
+                .receipt-header { text-align: center; border-bottom: 1px dashed #ccc; padding-bottom: 15px; margin-bottom: 15px; }
+                .receipt-row { display: flex; justify-content: space-between; margin-bottom: 8px; }
+                .receipt-total { border-top: 1px dashed #ccc; padding-top: 10px; margin-top: 15px; font-weight: 700; display: flex; justify-content: space-between; }
+              </style>
+            </head>
+            <body>
+              <div class="receipt-box">${printContent}</div>
+              <script>window.print(); window.close();<\/script>
+            </body>
+          </html>
+        `);
+        win.document.close();
+      });
+
+      // Download Receipt text file
+      document.getElementById("btn-download-receipt").addEventListener("click", () => {
+        if (!currentReceiptData) return;
+        const data = currentReceiptData;
+        const receiptText = `
+========================================
+       SMART CLINICAL HOSPITAL
+    102 Medical Parkway, Metro City
+========================================
+Receipt ID:    ${data.id.toUpperCase()}
+Date Issued:   ${new Date().toLocaleDateString()}
+Patient Name:  ${data.patientName}
+Age/Gender:    ${data.age} / ${data.gender}
+Phone:         ${data.phone}
+----------------------------------------
+Symptoms:      ${data.healthIssue}
+Department:    ${data.departmentName}
+Specialist:    ${data.doctorName}
+Date/Time:     ${data.date} @ ${data.time}
+Registration:  $50.00
+----------------------------------------
+STATUS:        PENDING ADMIN APPROVAL
+========================================
+    Thank you for choosing Smart Hospital!
+========================================
+`;
+        const blob = new Blob([receiptText], { type: "text/plain" });
+        const link = document.createElement("a");
+        link.href = URL.createObjectURL(blob);
+        link.download = `Receipt_${data.id}.txt`;
+        link.click();
+        URL.revokeObjectURL(link.href);
+      });
+
+      // Load emergency footer contact
+      const contacts = db.getEmergencyContacts();
+      if (contacts) {
+        document.getElementById("emergency-phone-footer").innerText = contacts.phone;
+        document.getElementById("emergency-email-footer").innerText = contacts.email;
+      }
+    });
+  </script>
+</body>
+</html>

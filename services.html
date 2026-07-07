@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="View our range of advanced clinical services, including 24/7 emergency care, imaging, lab diagnostics, surgeries, and routine checkups.">
+  <title>Smart Hospital Management System - Services</title>
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <!-- CSS Stylesheet -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Navigation Bar -->
+  <nav class="navbar">
+    <div class="container navbar-container">
+      <a href="index.html" class="logo">
+        <i class="fas fa-hospital-user"></i>
+        <span>SmartHospital</span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="departments.html">Departments</a></li>
+        <li><a href="doctors.html">Doctors</a></li>
+        <li><a href="services.html" class="active">Services</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="appointment.html">Book Appointment</a></li>
+      </ul>
+      <div class="nav-actions">
+        <button class="theme-btn" aria-label="Toggle Dark Mode">
+          <i class="fas fa-moon"></i>
+        </button>
+        <a href="patient-login.html" class="btn btn-outline">Portal Login</a>
+        <button class="menu-toggle" aria-label="Toggle Navigation Menu">
+          <i class="fas fa-bars"></i>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Page Header -->
+  <header style="background: linear-gradient(135deg, rgba(15, 118, 110, 0.05) 0%, rgba(37, 99, 235, 0.05) 100%); padding: 50px 0; text-align: center;">
+    <div class="container">
+      <h1 style="font-size: 2.5rem; margin-bottom: 10px;">Our Hospital Services</h1>
+      <p style="color: var(--color-text-muted); max-width: 600px; margin: 0 auto;">Discover our specialized medical procedures, laboratory examinations, and emergency services.</p>
+    </div>
+  </header>
+
+  <!-- Services Grid -->
+  <section class="container" style="padding: 60px 0;">
+    <div class="services-grid" id="services-page-grid">
+      <!-- Loaded dynamically -->
+    </div>
+  </section>
+
+  <!-- CTA Appointment -->
+  <section class="container" style="margin-bottom: 80px;">
+    <div class="cta-banner">
+      <div class="cta-banner-content">
+        <h2>Ready to consult a specialist?</h2>
+        <p>Book your clinical schedule today. Select a health issue and consult our premium clinical panel.</p>
+      </div>
+      <a href="appointment.html" class="btn btn-primary" style="background-color: var(--color-secondary); color: white;">Book Appointment Now</a>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container footer-grid">
+      <div class="footer-col">
+        <a href="index.html" class="logo" style="color: white; margin-bottom: 20px;">
+          <i class="fas fa-hospital-user" style="color: var(--color-primary);"></i>
+          <span>SmartHospital</span>
+        </a>
+        <p>Smart Hospital is committed to providing outstanding, tech-enabled clinical services. Book, track, and manage your health seamlessly.</p>
+        <div class="social-links">
+          <a href="#"><i class="fab fa-facebook-f"></i></a>
+          <a href="#"><i class="fab fa-twitter"></i></a>
+          <a href="#"><i class="fab fa-linkedin-in"></i></a>
+          <a href="#"><i class="fab fa-instagram"></i></a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h3>Quick Links</h3>
+        <ul class="footer-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="departments.html">Departments</a></li>
+          <li><a href="doctors.html">Doctors</a></li>
+          <li><a href="services.html">Services</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h3>Portals</h3>
+        <ul class="footer-links">
+          <li><a href="patient-login.html">Patient Login</a></li>
+          <li><a href="doctor-login.html">Doctor Login</a></li>
+          <li><a href="admin-login.html">Admin Login</a></li>
+          <li><a href="appointment.html">Book Appointment</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h3>Emergency Info</h3>
+        <ul class="footer-contact">
+          <li>
+            <i class="fas fa-phone-alt"></i>
+            <span id="emergency-phone-footer">+1-800-555-0199</span>
+          </li>
+          <li>
+            <i class="fas fa-envelope"></i>
+            <span id="emergency-email-footer">emergency@smarthospital.com</span>
+          </li>
+          <li>
+            <i class="fas fa-map-marker-alt"></i>
+            <span>102 Medical Parkway, Suite A, Metro City</span>
+          </li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2026 Smart Hospital Management System. All Rights Reserved.</p>
+    </div>
+  </footer>
+
+  <!-- Script Files -->
+  <script src="js/script.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      // Load services dynamically from localStorage database
+      const services = db.getServices();
+      const container = document.getElementById("services-page-grid");
+      
+      const icons = [
+        "fa-ambulance",
+        "fa-heartbeat",
+        "fa-brain",
+        "fa-baby",
+        "fa-microscope",
+        "fa-tooth",
+        "fa-procedures",
+        "fa-pills"
+      ];
+
+      container.innerHTML = services.map((srv, index) => {
+        const iconClass = icons[index % icons.length];
+        return `
+          <div class="service-card">
+            <div class="service-icon"><i class="fas ${iconClass}"></i></div>
+            <h3>${srv.name}</h3>
+            <p>${srv.description}</p>
+            <div style="display:flex; justify-content:space-between; width:100%; align-items:center; margin-top: 15px; padding-top: 15px; border-top: 1px solid var(--color-border);">
+              <span style="font-weight: 700; color: var(--color-primary); font-size: 1.1rem;">Est. ${srv.cost}</span>
+              <a href="appointment.html" class="service-link">Schedule <i class="fas fa-arrow-right"></i></a>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      // Load emergency details
+      const contacts = db.getEmergencyContacts();
+      if (contacts) {
+        document.getElementById("emergency-phone-footer").innerText = contacts.phone;
+        document.getElementById("emergency-email-footer").innerText = contacts.email;
+      }
+    });
+  </script>
+</body>
+</html>

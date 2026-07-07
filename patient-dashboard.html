@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Manage your medical appointments, prescriptions, and health history on the Smart Hospital patient dashboard.">
+  <title>Patient Dashboard - Smart Hospital Management System</title>
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <!-- CSS Stylesheet -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Dashboard Layout -->
+  <div class="dashboard-layout">
+    
+    <!-- Sidebar Overlay for mobile -->
+    <div class="sidebar-overlay" id="dash-overlay"></div>
+
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar" id="dash-sidebar">
+      <div class="sidebar-header">
+        <a href="index.html" class="logo">
+          <i class="fas fa-hospital-user"></i>
+          <span>SmartHospital</span>
+        </a>
+      </div>
+      
+      <div class="sidebar-user">
+        <div class="sidebar-user-avatar" id="patient-avatar">P</div>
+        <div class="sidebar-user-info">
+          <h4 id="patient-name-display">Patient Name</h4>
+          <p id="patient-email-display">patient@gmail.com</p>
+        </div>
+      </div>
+      
+      <nav class="sidebar-nav">
+        <div class="sidebar-link active" data-target="tab-overview">
+          <i class="fas fa-columns"></i> Dashboard Overview
+        </div>
+        <div class="sidebar-link" data-target="tab-appointments">
+          <i class="far fa-calendar-alt"></i> My Appointments
+        </div>
+        <div class="sidebar-link" data-target="tab-prescriptions">
+          <i class="fas fa-prescription-bottle-alt"></i> Prescriptions & Diagnoses
+        </div>
+        <div class="sidebar-link" data-target="tab-profile">
+          <i class="fas fa-user-circle"></i> Medical Profile
+        </div>
+        <a href="appointment.html" class="sidebar-link" style="margin-top: 15px; background-color: var(--color-primary); color: white;">
+          <i class="fas fa-plus"></i> Book Appointment
+        </a>
+      </nav>
+      
+      <div class="sidebar-footer">
+        <div class="sidebar-link" id="btn-logout" style="color: var(--status-rejected-color);">
+          <i class="fas fa-sign-out-alt"></i> Log Out
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Dashboard Area -->
+    <main class="dashboard-main">
+      
+      <!-- Top Action Bar -->
+      <header class="dash-header">
+        <div class="dash-header-title">
+          <h2 id="welcome-message">Hello, Patient</h2>
+          <p>Manage your health records, appointment bookings, and diagnosis summaries.</p>
+        </div>
+        <div class="dash-actions">
+          <button class="theme-btn" id="theme-toggler" aria-label="Toggle Dark Mode">
+            <i class="fas fa-moon"></i>
+          </button>
+          <button class="dashboard-header-toggle-btn" id="sidebar-toggle-btn" aria-label="Toggle Sidebar Menu">
+            <i class="fas fa-bars"></i>
+          </button>
+        </div>
+      </header>
+
+      <!-- ==================== TAB 1: OVERVIEW ==================== -->
+      <div class="tab-content active" id="tab-overview">
+        <!-- Quick Stats Grid -->
+        <div class="dash-stats-grid">
+          <div class="stat-card">
+            <div class="stat-card-details">
+              <p>Total Bookings</p>
+              <h3 id="stat-total-bookings">0</h3>
+            </div>
+            <div class="stat-card-icon blue"><i class="far fa-calendar-check"></i></div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-card-details">
+              <p>Approved Slots</p>
+              <h3 id="stat-approved-bookings">0</h3>
+            </div>
+            <div class="stat-card-icon green"><i class="fas fa-calendar-check"></i></div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-card-details">
+              <p>Pending Review</p>
+              <h3 id="stat-pending-bookings">0</h3>
+            </div>
+            <div class="stat-card-icon teal"><i class="fas fa-hourglass-half"></i></div>
+          </div>
+        </div>
+
+        <!-- Recent Appointments table -->
+        <div class="dash-section">
+          <div class="dash-section-title">
+            <h3>Recent Appointments</h3>
+            <a href="#" class="btn btn-outline" style="padding: 5px 12px; font-size: 0.8rem;" id="link-view-all-apts">View All</a>
+          </div>
+          <div class="table-responsive">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Department</th>
+                  <th>Doctor</th>
+                  <th>Date & Time</th>
+                  <th>Status</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="recent-appointments-table">
+                <!-- Dynamically loaded -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- ==================== TAB 2: MY APPOINTMENTS ==================== -->
+      <div class="tab-content" id="tab-appointments">
+        <div class="dash-section">
+          <div class="dash-section-title">
+            <h3>Full Appointments History</h3>
+          </div>
+          <div class="table-responsive">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Department</th>
+                  <th>Specialist</th>
+                  <th>Health Issue</th>
+                  <th>Date & Time</th>
+                  <th>Status</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="all-appointments-table">
+                <!-- Dynamically loaded -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- ==================== TAB 3: PRESCRIPTIONS ==================== -->
+      <div class="tab-content" id="tab-prescriptions">
+        <div class="dash-section">
+          <div class="dash-section-title">
+            <h3>My Diagnoses & Prescriptions</h3>
+          </div>
+          <div id="prescriptions-list">
+            <!-- Dynamically populated card list -->
+          </div>
+        </div>
+      </div>
+
+      <!-- ==================== TAB 4: MEDICAL PROFILE ==================== -->
+      <div class="tab-content" id="tab-profile">
+        <div class="dash-content-grid">
+          <!-- Personal details Card -->
+          <div class="dash-section">
+            <h3 style="margin-bottom: 20px;"><i class="far fa-user-circle" style="color: var(--color-primary); margin-right: 8px;"></i>Personal Information</h3>
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px; font-size: 0.95rem;">
+              <div>
+                <p style="color: var(--color-text-muted);">Full Registered Name</p>
+                <p><strong id="profile-name">Mark Harrison</strong></p>
+              </div>
+              <div>
+                <p style="color: var(--color-text-muted);">Email Address</p>
+                <p><strong id="profile-email">mark@example.com</strong></p>
+              </div>
+              <div>
+                <p style="color: var(--color-text-muted);">Telephone Number</p>
+                <p><strong id="profile-phone">555-0144</strong></p>
+              </div>
+              <div>
+                <p style="color: var(--color-text-muted);">Demographics</p>
+                <p><strong id="profile-demographics">34 Years / Male</strong></p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Medical History Card -->
+          <div class="dash-section">
+            <h3 style="margin-bottom: 20px;"><i class="fas fa-notes-medical" style="color: var(--status-rejected-color); margin-right: 8px;"></i>Medical History Records</h3>
+            <ul id="profile-medhistory-list" style="margin-left: 20px; font-size: 0.95rem; line-height: 1.8;">
+              <!-- Loaded dynamically -->
+            </ul>
+            <hr style="border:0; border-top: 1px solid var(--color-border); margin: 15px 0;">
+            <form id="add-history-form" style="display: flex; gap: 10px;">
+              <input type="text" id="new-history-input" class="form-control" placeholder="Add chronic condition, allergy..." required style="padding: 8px 12px;">
+              <button type="submit" class="btn btn-primary" style="padding: 8px 15px;">Add</button>
+            </form>
+          </div>
+        </div>
+      </div>
+
+    </main>
+  </div>
+
+  <!-- Prescription details view modal -->
+  <div class="modal-overlay" id="prescription-modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3><i class="fas fa-prescription-bottle-alt" style="color: var(--color-primary); margin-right: 8px;"></i>Medical Prescription Details</h3>
+        <button class="modal-close" id="close-prescription-modal">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div id="prescription-modal-body">
+          <!-- Loaded via JS -->
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-outline" id="btn-print-presc"><i class="fas fa-print"></i> Print Prescription</button>
+        <button class="btn btn-primary" id="close-prescription-modal-btn">Close View</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Script Files -->
+  <script src="js/script.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      // 1. Session check
+      const session = db.getLoggedInUser();
+      if (!session || session.role !== "patient") {
+        location.href = "patient-login.html";
+        return;
+      }
+      
+      const patient = session.user;
+      
+      // Update UI Header
+      document.getElementById("patient-name-display").innerText = patient.name;
+      document.getElementById("patient-email-display").innerText = patient.email;
+      document.getElementById("patient-avatar").innerText = patient.name.charAt(0).toUpperCase();
+      document.getElementById("welcome-message").innerText = `Hello, ${patient.name}`;
+
+      // Update profile tab details
+      document.getElementById("profile-name").innerText = patient.name;
+      document.getElementById("profile-email").innerText = patient.email;
+      document.getElementById("profile-phone").innerText = patient.phone || "Not specified";
+      document.getElementById("profile-demographics").innerText = `${patient.age || '--'} Years / ${patient.gender || '--'}`;
+
+      // Sidebar responsiveness for mobile
+      const sideBarToggleBtn = document.getElementById("sidebar-toggle-btn");
+      const sideBar = document.getElementById("dash-sidebar");
+      const sideOverlay = document.getElementById("dash-overlay");
+
+      sideBarToggleBtn.addEventListener("click", () => {
+        sideBar.classList.add("open");
+        sideOverlay.classList.add("open");
+      });
+
+      sideOverlay.addEventListener("click", () => {
+        sideBar.classList.remove("open");
+        sideOverlay.classList.remove("open");
+      });
+
+      // 2. Tab Navigation logic
+      const sidebarLinks = document.querySelectorAll(".sidebar-nav .sidebar-link");
+      const tabContents = document.querySelectorAll(".tab-content");
+
+      sidebarLinks.forEach(link => {
+        link.addEventListener("click", () => {
+          const targetId = link.getAttribute("data-target");
+          if (!targetId) return; // For book appointment link
+
+          // Remove active classes
+          sidebarLinks.forEach(l => l.classList.remove("active"));
+          tabContents.forEach(tc => tc.classList.remove("active"));
+
+          // Add active classes
+          link.classList.add("active");
+          const targetTab = document.getElementById(targetId);
+          if (targetTab) targetTab.classList.add("active");
+
+          // Close sidebar on mobile after choosing tab
+          sideBar.classList.remove("open");
+          sideOverlay.classList.remove("open");
+        });
+      });
+
+      // Quick tab switch for "View All" link
+      document.getElementById("link-view-all-apts").addEventListener("click", (e) => {
+        e.preventDefault();
+        const aptsTabLink = document.querySelector('[data-target="tab-appointments"]');
+        if (aptsTabLink) aptsTabLink.click();
+      });
+
+      // Log out
+      document.getElementById("btn-logout").addEventListener("click", () => {
+        db.clearLoggedInUser();
+        showToast("Signed out successfully.", "success");
+        setTimeout(() => {
+          location.href = "index.html";
+        }, 1000);
+      });
+
+      // 3. Render Data function
+      function refreshData() {
+        const appointments = db.getAppointments();
+        // Filter appointments belonging to this patient
+        const myAppointments = appointments.filter(apt => apt.patientId === patient.id);
+
+        // Update stats
+        document.getElementById("stat-total-bookings").innerText = myAppointments.length;
+        document.getElementById("stat-approved-bookings").innerText = myAppointments.filter(a => a.status === "Approved" || a.status === "Completed").length;
+        document.getElementById("stat-pending-bookings").innerText = myAppointments.filter(a => a.status === "Pending").length;
+
+        // Render Recent Table (max 5)
+        const recentTable = document.getElementById("recent-appointments-table");
+        const recentList = [...myAppointments].reverse().slice(0, 5);
+        renderTableRows(recentList, recentTable);
+
+        // Render All Table
+        const allTable = document.getElementById("all-appointments-table");
+        renderTableRows(myAppointments, allTable);
+
+        // Render Prescriptions & Diagnoses Tab
+        const completedApts = myAppointments.filter(a => a.status === "Completed" && a.prescription);
+        const prescListContainer = document.getElementById("prescriptions-list");
+
+        if (completedApts.length === 0) {
+          prescListContainer.innerHTML = `
+            <div style="text-align:center; padding: 30px; color: var(--color-text-muted);">
+              <i class="fas fa-notes-medical" style="font-size: 2.5rem; margin-bottom: 10px; opacity: 0.5;"></i>
+              <p>No diagnostics or prescriptions are registered in your profile history yet.</p>
+            </div>
+          `;
+        } else {
+          prescListContainer.innerHTML = completedApts.map(apt => `
+            <div class="prescription-card-detail">
+              <div class="card-header-flex">
+                <h4>${apt.doctorName} - ${apt.departmentName}</h4>
+                <span class="badge badge-completed">Date: ${apt.date}</span>
+              </div>
+              <p><strong>Diagnosis:</strong> ${apt.diagnosis}</p>
+              <p style="margin-top: 10px;"><strong>Prescribed Medicine:</strong> ${apt.prescription}</p>
+              <div style="display:flex; justify-content: flex-end; gap:10px; margin-top: 15px;">
+                <button class="btn btn-outline" style="padding: 6px 12px; font-size: 0.8rem;" onclick="viewPrescriptionDetails('${apt.id}')"><i class="far fa-eye"></i> View Details</button>
+                <button class="btn btn-secondary" style="padding: 6px 12px; font-size: 0.8rem;" onclick="downloadReceiptFile('${apt.id}')"><i class="fas fa-file-download"></i> Receipt</button>
+              </div>
+            </div>
+          `).join('');
+        }
+
+        // Render Profile Medical History
+        const medHistoryList = document.getElementById("profile-medhistory-list");
+        const currentPatientObj = db.getPatients().find(p => p.id === patient.id) || patient;
+        
+        if (!currentPatientObj.medicalHistory || currentPatientObj.medicalHistory.length === 0) {
+          medHistoryList.innerHTML = "<li>No chronic condition or drug allergies declared.</li>";
+        } else {
+          medHistoryList.innerHTML = currentPatientObj.medicalHistory.map((item, idx) => `
+            <li>
+              ${item}
+              <i class="fas fa-times-circle" style="color: var(--status-rejected-color); margin-left: 10px; cursor: pointer;" onclick="deleteMedicalHistory(${idx})" title="Remove item"></i>
+            </li>
+          `).join('');
+        }
+      }
+
+      function renderTableRows(list, tableEl) {
+        if (list.length === 0) {
+          tableEl.innerHTML = `
+            <tr>
+              <td colspan="7" style="text-align: center; color: var(--color-text-muted);">No appointment records found.</td>
+            </tr>
+          `;
+          return;
+        }
+
+        tableEl.innerHTML = list.map(apt => {
+          let badgeClass = "badge-pending";
+          if (apt.status === "Approved") badgeClass = "badge-approved";
+          if (apt.status === "Rejected" || apt.status === "Cancelled") badgeClass = "badge-rejected";
+          if (apt.status === "Completed") badgeClass = "badge-completed";
+
+          let actionsHtml = "";
+          if (apt.status === "Pending" || apt.status === "Approved") {
+            actionsHtml = `
+              <button class="btn btn-outline" style="padding: 4px 8px; font-size: 0.75rem;" onclick="downloadReceiptFile('${apt.id}')" title="Download Receipt"><i class="fas fa-download"></i></button>
+              <button class="btn btn-danger" style="padding: 4px 8px; font-size: 0.75rem;" onclick="cancelAppointment('${apt.id}')" title="Cancel Booking"><i class="fas fa-times"></i></button>
+            `;
+          } else if (apt.status === "Completed") {
+            actionsHtml = `
+              <button class="btn btn-accent" style="padding: 4px 8px; font-size: 0.75rem;" onclick="viewPrescriptionDetails('${apt.id}')" title="View Prescription"><i class="fas fa-prescription-bottle-alt"></i></button>
+              <button class="btn btn-outline" style="padding: 4px 8px; font-size: 0.75rem;" onclick="downloadReceiptFile('${apt.id}')" title="Download Receipt"><i class="fas fa-download"></i></button>
+            `;
+          } else {
+            actionsHtml = `<span style="font-size:0.8rem; color:var(--color-text-muted);">None</span>`;
+          }
+
+          return `
+            <tr>
+              <td><strong>${apt.id}</strong></td>
+              <td>${apt.departmentName}</td>
+              <td>${apt.doctorName}</td>
+              <td>${apt.date} @ ${apt.time}</td>
+              <td><span class="badge ${badgeClass}">${apt.status}</span></td>
+              <td>
+                <div style="display: flex; gap: 5px;">
+                  ${actionsHtml}
+                </div>
+              </td>
+            </tr>
+          `;
+        }).join('');
+      }
+
+      // 4. Action hooks (Globals for onClick)
+      window.cancelAppointment = function(aptId) {
+        if (!confirm("Are you sure you want to cancel this appointment scheduling?")) return;
+        const appointments = db.getAppointments();
+        const index = appointments.findIndex(a => a.id === aptId);
+        if (index !== -1) {
+          appointments[index].status = "Cancelled";
+          db.saveAppointments(appointments);
+          showToast("Appointment booking cancelled.", "success");
+          refreshData();
+        }
+      };
+
+      window.downloadReceiptFile = function(aptId) {
+        const apt = db.getAppointments().find(a => a.id === aptId);
+        if (!apt) return;
+        
+        const receiptText = `
+========================================
+       SMART CLINICAL HOSPITAL
+    102 Medical Parkway, Metro City
+========================================
+Receipt ID:    ${apt.id.toUpperCase()}
+Date Issued:   ${new Date().toLocaleDateString()}
+Patient Name:  ${apt.patientName}
+Age/Gender:    ${apt.age} / ${apt.gender}
+Phone:         ${apt.phone}
+----------------------------------------
+Symptoms:      ${apt.healthIssue}
+Department:    ${apt.departmentName}
+Specialist:    ${apt.doctorName}
+Date/Time:     ${apt.date} @ ${apt.time}
+Registration:  $50.00
+----------------------------------------
+STATUS:        ${apt.status.toUpperCase()}
+========================================
+    Thank you for choosing Smart Hospital!
+========================================
+`;
+        const blob = new Blob([receiptText], { type: "text/plain" });
+        const link = document.createElement("a");
+        link.href = URL.createObjectURL(blob);
+        link.download = `Receipt_${apt.id}.txt`;
+        link.click();
+        URL.revokeObjectURL(link.href);
+        showToast("Booking receipt downloaded.", "success");
+      };
+
+      // Modal handles
+      const modal = document.getElementById("prescription-modal");
+      const closeModalBtns = document.querySelectorAll("#close-prescription-modal, #close-prescription-modal-btn");
+      
+      closeModalBtns.forEach(btn => {
+        btn.addEventListener("click", () => {
+          modal.classList.remove("open");
+        });
+      });
+
+      let currentViewedAptForPrint = null;
+
+      window.viewPrescriptionDetails = function(aptId) {
+        const apt = db.getAppointments().find(a => a.id === aptId);
+        if (!apt) return;
+
+        currentViewedAptForPrint = apt;
+
+        const body = document.getElementById("prescription-modal-body");
+        body.innerHTML = `
+          <div style="border: 1px solid var(--color-border); padding: 20px; border-radius: var(--border-radius-sm); font-family: sans-serif; line-height: 1.6;">
+            <div style="display:flex; justify-content:space-between; margin-bottom: 20px; border-bottom: 1px solid var(--color-border); padding-bottom: 10px;">
+              <div>
+                <h3 style="color:var(--color-primary);">${apt.doctorName}</h3>
+                <p style="color:var(--color-text-muted); font-size:0.85rem;">Department: ${apt.departmentName}</p>
+              </div>
+              <div style="text-align: right;">
+                <p><strong>Appointment ID:</strong> ${apt.id}</p>
+                <p><strong>Date:</strong> ${apt.date}</p>
+              </div>
+            </div>
+            
+            <div style="margin-bottom: 15px;">
+              <h4 style="font-size:0.95rem; color: var(--color-secondary);">PATIENT INFORMATION:</h4>
+              <p>Name: ${apt.patientName} (${apt.age} Yrs / ${apt.gender})</p>
+              <p>Phone: ${apt.phone}</p>
+            </div>
+            
+            <div style="margin-bottom: 15px;">
+              <h4 style="font-size:0.95rem; color: var(--color-secondary);">CLINICAL DIAGNOSIS:</h4>
+              <p style="background-color: var(--bg-primary); padding: 10px; border-radius: 4px; font-style: italic;">${apt.diagnosis || 'No diagnosis declared yet.'}</p>
+            </div>
+            
+            <div>
+              <h4 style="font-size:0.95rem; color: var(--color-secondary);">PRESCRIBED TREATMENTS:</h4>
+              <p style="background-color: var(--bg-primary); padding: 10px; border-radius: 4px; white-space: pre-line;">${apt.prescription || 'No medicines prescribed yet.'}</p>
+            </div>
+          </div>
+        `;
+
+        modal.classList.add("open");
+      };
+
+      // Print Prescription
+      document.getElementById("btn-print-presc").addEventListener("click", () => {
+        if (!currentViewedAptForPrint) return;
+        const apt = currentViewedAptForPrint;
+
+        const win = window.open("", "_blank");
+        win.document.write(`
+          <html>
+            <head>
+              <title>Print Prescription</title>
+              <style>
+                body { font-family: sans-serif; padding: 40px; }
+                .presc-box { border: 1px solid #ccc; padding: 25px; max-width: 600px; margin: 0 auto; line-height: 1.6; }
+                .header { display: flex; justify-content: space-between; border-bottom: 1px solid #ccc; padding-bottom: 15px; margin-bottom: 15px; }
+                .section-title { font-weight: 700; color: #0f766e; margin-top: 15px; margin-bottom: 5px; text-transform: uppercase; font-size: 0.9rem; }
+                .content-box { background: #f8fafc; padding: 10px; border-radius: 4px; margin-bottom: 10px; font-style: italic; }
+              </style>
+            </head>
+            <body>
+              <div class="presc-box">
+                <div class="header">
+                  <div>
+                    <h2>${apt.doctorName}</h2>
+                    <p>Department: ${apt.departmentName}</p>
+                  </div>
+                  <div style="text-align:right;">
+                    <p><strong>Appointment ID:</strong> ${apt.id}</p>
+                    <p><strong>Date:</strong> ${apt.date}</p>
+                  </div>
+                </div>
+                <div>
+                  <p><strong>Patient Name:</strong> ${apt.patientName} (${apt.age} Yrs / ${apt.gender})</p>
+                  <p><strong>Phone:</strong> ${apt.phone}</p>
+                </div>
+                <div class="section-title">Clinical Diagnosis</div>
+                <div class="content-box">${apt.diagnosis}</div>
+                <div class="section-title">Rx (Prescribed Treatment)</div>
+                <div class="content-box" style="font-style: normal; white-space: pre-line;">${apt.prescription}</div>
+                <div style="margin-top: 30px; border-top: 1px dashed #ccc; padding-top: 10px; text-align: center; font-size: 0.8rem; color: #666;">
+                  This is a digitally generated clinical record. Smart Hospital Inc.
+                </div>
+              </div>
+              <script>window.print(); window.close();<\/script>
+            </body>
+          </html>
+        `);
+        win.document.close();
+      });
+
+      // Update Medical History record
+      const addHistoryForm = document.getElementById("add-history-form");
+      addHistoryForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const inputVal = document.getElementById("new-history-input").value.trim();
+        if (!inputVal) return;
+
+        const patients = db.getPatients();
+        const idx = patients.findIndex(p => p.id === patient.id);
+        if (idx !== -1) {
+          if (!patients[idx].medicalHistory) {
+            patients[idx].medicalHistory = [];
+          }
+          patients[idx].medicalHistory.push(inputVal);
+          db.savePatients(patients);
+
+          // Sync local session
+          session.user = patients[idx];
+          localStorage.setItem("hms_session", JSON.stringify(session));
+
+          showToast("Added to medical history records.", "success");
+          addHistoryForm.reset();
+          refreshData();
+        }
+      });
+
+      window.deleteMedicalHistory = function(historyIdx) {
+        if (!confirm("Remove this entry from medical history records?")) return;
+        const patients = db.getPatients();
+        const idx = patients.findIndex(p => p.id === patient.id);
+        if (idx !== -1) {
+          patients[idx].medicalHistory.splice(historyIdx, 1);
+          db.savePatients(patients);
+
+          // Sync local session
+          session.user = patients[idx];
+          localStorage.setItem("hms_session", JSON.stringify(session));
+
+          showToast("Entry removed.", "success");
+          refreshData();
+        }
+      };
+
+      // 5. Initial Render Call
+      refreshData();
+    });
+  </script>
+</body>
+</html>

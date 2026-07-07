@@ -1,0 +1,11 @@
+{
+  "name": "santhu-hospital-management",
+  "version": "1.0.0",
+  "description": "Smart Hospital Management System",
+  "scripts": {
+    "dev": "vite"
+  },
+  "devDependencies": {
+    "vite": "^5.0.0"
+  }
+}

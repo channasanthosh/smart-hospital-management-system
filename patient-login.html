@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Access the patient portal at Smart Hospital. Log in or create a new account to book checkups, view scripts, and download receipts.">
+  <title>Smart Hospital Management System - Patient Login</title>
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <!-- CSS Stylesheet -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Navigation Bar -->
+  <nav class="navbar">
+    <div class="container navbar-container">
+      <a href="index.html" class="logo">
+        <i class="fas fa-hospital-user"></i>
+        <span>SmartHospital</span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="departments.html">Departments</a></li>
+        <li><a href="doctors.html">Doctors</a></li>
+        <li><a href="services.html">Services</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="appointment.html">Book Appointment</a></li>
+      </ul>
+      <div class="nav-actions">
+        <button class="theme-btn" aria-label="Toggle Dark Mode">
+          <i class="fas fa-moon"></i>
+        </button>
+        <button class="menu-toggle" aria-label="Toggle Navigation Menu">
+          <i class="fas fa-bars"></i>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Login/Register Form Wrapper -->
+  <section class="auth-wrapper">
+    <div class="auth-card">
+      
+      <!-- LOGIN VIEW -->
+      <div id="login-view">
+        <div class="auth-header">
+          <i class="fas fa-user-injured" style="color: var(--color-primary);"></i>
+          <h2>Patient Portal Login</h2>
+          <p>Enter your patient credentials to access your healthcare dashboard.</p>
+        </div>
+        
+        <form id="patient-login-form">
+          <div class="form-group">
+            <label class="form-label" for="login-email">Email Address</label>
+            <input type="email" id="login-email" class="form-control" placeholder="mark@gmail.com" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="login-password">Password</label>
+            <input type="password" id="login-password" class="form-control" placeholder="••••••••" required>
+          </div>
+          
+          <div class="auth-actions">
+            <label class="checkbox-label">
+              <input type="checkbox"> Remember me
+            </label>
+            <a href="#" style="color: var(--color-primary); font-weight: 500;" onclick="showToast('Password recovery simulation. Try password123!', 'success')">Forgot Password?</a>
+          </div>
+          
+          <button type="submit" class="btn btn-primary" style="width: 100%;">Sign In to Dashboard</button>
+        </form>
+        
+        <div class="auth-toggle">
+          Don't have an account? <a href="#" id="go-to-register">Register here</a>
+        </div>
+      </div>
+
+      <!-- REGISTRATION VIEW -->
+      <div id="register-view" style="display: none;">
+        <div class="auth-header">
+          <i class="fas fa-user-plus" style="color: var(--color-accent);"></i>
+          <h2>Create Patient Account</h2>
+          <p>Register to manage booking schedules, prescriptions, and reports.</p>
+        </div>
+        
+        <form id="patient-register-form">
+          <div class="form-group">
+            <label class="form-label" for="reg-name">Full Name</label>
+            <input type="text" id="reg-name" class="form-control" placeholder="Mark Harrison" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="reg-email">Email Address</label>
+            <input type="email" id="reg-email" class="form-control" placeholder="mark@example.com" required>
+          </div>
+          <div class="form-group row">
+            <div>
+              <label class="form-label" for="reg-phone">Phone Number</label>
+              <input type="tel" id="reg-phone" class="form-control" placeholder="555-0144" required>
+            </div>
+            <div>
+              <label class="form-label" for="reg-password">Password</label>
+              <input type="password" id="reg-password" class="form-control" placeholder="••••••••" required>
+            </div>
+          </div>
+          <div class="form-group row">
+            <div>
+              <label class="form-label" for="reg-age">Age (Years)</label>
+              <input type="number" id="reg-age" class="form-control" placeholder="34" min="1" max="120" required>
+            </div>
+            <div>
+              <label class="form-label" for="reg-gender">Gender</label>
+              <select id="reg-gender" class="form-control" required>
+                <option value="" disabled selected>Select</option>
+                <option value="Male">Male</option>
+                <option value="Female">Female</option>
+                <option value="Other">Other</option>
+              </select>
+            </div>
+          </div>
+          
+          <button type="submit" class="btn btn-accent" style="width: 100%;">Create New Account</button>
+        </form>
+        
+        <div class="auth-toggle">
+          Already registered? <a href="#" id="go-to-login">Login here</a>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container footer-grid">
+      <div class="footer-col">
+        <a href="index.html" class="logo" style="color: white; margin-bottom: 20px;">
+          <i class="fas fa-hospital-user" style="color: var(--color-primary);"></i>
+          <span>SmartHospital</span>
+        </a>
+        <p>Smart Hospital is committed to providing outstanding, tech-enabled clinical services. Book, track, and manage your health seamlessly.</p>
+        <div class="social-links">
+          <a href="#"><i class="fab fa-facebook-f"></i></a>
+          <a href="#"><i class="fab fa-twitter"></i></a>
+          <a href="#"><i class="fab fa-linkedin-in"></i></a>
+          <a href="#"><i class="fab fa-instagram"></i></a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h3>Quick Links</h3>
+        <ul class="footer-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="departments.html">Departments</a></li>
+          <li><a href="doctors.html">Doctors</a></li>
+          <li><a href="services.html">Services</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h3>Portals</h3>
+        <ul class="footer-links">
+          <li><a href="patient-login.html">Patient Login</a></li>
+          <li><a href="doctor-login.html">Doctor Login</a></li>
+          <li><a href="admin-login.html">Admin Login</a></li>
+          <li><a href="appointment.html">Book Appointment</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h3>Emergency Info</h3>
+        <ul class="footer-contact">
+          <li>
+            <i class="fas fa-phone-alt"></i>
+            <span id="emergency-phone-footer">+1-800-555-0199</span>
+          </li>
+          <li>
+            <i class="fas fa-envelope"></i>
+            <span id="emergency-email-footer">emergency@smarthospital.com</span>
+          </li>
+          <li>
+            <i class="fas fa-map-marker-alt"></i>
+            <span>102 Medical Parkway, Suite A, Metro City</span>
+          </li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2026 Smart Hospital Management System. All Rights Reserved.</p>
+    </div>
+  </footer>
+
+  <!-- Script Files -->
+  <script src="js/script.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const loginView = document.getElementById("login-view");
+      const registerView = document.getElementById("register-view");
+      
+      const btnGoRegister = document.getElementById("go-to-register");
+      const btnGoLogin = document.getElementById("go-to-login");
+      
+      const loginForm = document.getElementById("patient-login-form");
+      const registerForm = document.getElementById("patient-register-form");
+
+      // Check if session is already active
+      const activeSession = db.getLoggedInUser();
+      if (activeSession && activeSession.role === "patient") {
+        location.href = "patient-dashboard.html";
+      }
+
+      // View toggling
+      btnGoRegister.addEventListener("click", (e) => {
+        e.preventDefault();
+        loginView.style.display = "none";
+        registerView.style.display = "block";
+      });
+
+      btnGoLogin.addEventListener("click", (e) => {
+        e.preventDefault();
+        registerView.style.display = "none";
+        loginView.style.display = "block";
+      });
+
+      // Handle Login Submit
+      loginForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const emailVal = document.getElementById("login-email").value.trim().toLowerCase();
+        const passwordVal = document.getElementById("login-password").value;
+
+        const patients = db.getPatients();
+        const user = patients.find(p => p.email.toLowerCase() === emailVal && p.password === passwordVal);
+
+        if (user) {
+          db.setLoggedInUser(user, "patient");
+          showToast(`Welcome back, ${user.name}! Redirecting...`, "success");
+          setTimeout(() => {
+            location.href = "patient-dashboard.html";
+          }, 1000);
+        } else {
+          showToast("Invalid patient credentials. Try mark@gmail.com / password123!", "error");
+        }
+      });
+
+      // Handle Registration Submit
+      registerForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const nameVal = document.getElementById("reg-name").value.trim();
+        const emailVal = document.getElementById("reg-email").value.trim().toLowerCase();
+        const phoneVal = document.getElementById("reg-phone").value.trim();
+        const passwordVal = document.getElementById("reg-password").value;
+        const ageVal = parseInt(document.getElementById("reg-age").value);
+        const genderVal = document.getElementById("reg-gender").value;
+
+        const patients = db.getPatients();
+        
+        // Duplicate check
+        const exists = patients.some(p => p.email.toLowerCase() === emailVal);
+        if (exists) {
+          showToast("A user with this email address already exists.", "error");
+          return;
+        }
+
+        const newPatient = {
+          id: `pat-${Date.now()}`,
+          name: nameVal,
+          email: emailVal,
+          password: passwordVal,
+          phone: phoneVal,
+          age: ageVal,
+          gender: genderVal,
+          medicalHistory: ["No history declared yet."]
+        };
+
+        patients.push(newPatient);
+        db.savePatients(patients);
+
+        // Auto login
+        db.setLoggedInUser(newPatient, "patient");
+        showToast("Registration successful! Accessing your portal...", "success");
+        setTimeout(() => {
+          location.href = "patient-dashboard.html";
+        }, 1200);
+      });
+
+      // Emergency details
+      const contacts = db.getEmergencyContacts();
+      if (contacts) {
+        document.getElementById("emergency-phone-footer").innerText = contacts.phone;
+        document.getElementById("emergency-email-footer").innerText = contacts.email;
+      }
+    });
+  </script>
+</body>
+</html>

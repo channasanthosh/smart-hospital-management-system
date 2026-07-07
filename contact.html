@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Contact Smart Hospital. Find our maps, telephone numbers, emails, and operating hours. Message us directly for inquiries.">
+  <title>Smart Hospital Management System - Contact Us</title>
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <!-- CSS Stylesheet -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Navigation Bar -->
+  <nav class="navbar">
+    <div class="container navbar-container">
+      <a href="index.html" class="logo">
+        <i class="fas fa-hospital-user"></i>
+        <span>SmartHospital</span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="departments.html">Departments</a></li>
+        <li><a href="doctors.html">Doctors</a></li>
+        <li><a href="services.html">Services</a></li>
+        <li><a href="contact.html" class="active">Contact</a></li>
+        <li><a href="appointment.html">Book Appointment</a></li>
+      </ul>
+      <div class="nav-actions">
+        <button class="theme-btn" aria-label="Toggle Dark Mode">
+          <i class="fas fa-moon"></i>
+        </button>
+        <a href="patient-login.html" class="btn btn-outline">Portal Login</a>
+        <button class="menu-toggle" aria-label="Toggle Navigation Menu">
+          <i class="fas fa-bars"></i>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Page Header -->
+  <header style="background: linear-gradient(135deg, rgba(15, 118, 110, 0.05) 0%, rgba(37, 99, 235, 0.05) 100%); padding: 50px 0; text-align: center;">
+    <div class="container">
+      <h1 style="font-size: 2.5rem; margin-bottom: 10px;">Contact Us</h1>
+      <p style="color: var(--color-text-muted); max-width: 600px; margin: 0 auto;">Reach out to our patient care team for clinic bookings, reports, feedback, and support.</p>
+    </div>
+  </header>
+
+  <!-- Contact Body -->
+  <section class="container" style="padding: 60px 0;">
+    <div class="dash-content-grid">
+      
+      <!-- Contact Info Cards & Map Mock -->
+      <div>
+        <div class="dash-section" style="margin-bottom: 30px;">
+          <h3 style="margin-bottom: 20px;"><i class="fas fa-info-circle" style="color: var(--color-primary); margin-right: 10px;"></i>Contact Details</h3>
+          
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+            <div>
+              <h4 style="font-size: 0.95rem; margin-bottom: 5px;">General Helpline</h4>
+              <p style="color: var(--color-text-muted); font-size: 0.9rem;" id="general-contact-num">+1-800-555-0199</p>
+            </div>
+            <div>
+              <h4 style="font-size: 0.95rem; margin-bottom: 5px;">Support Email</h4>
+              <p style="color: var(--color-text-muted); font-size: 0.9rem;" id="general-email-address">contact@smarthospital.com</p>
+            </div>
+            <div>
+              <h4 style="font-size: 0.95rem; margin-bottom: 5px;">Emergency Suite</h4>
+              <p style="color: var(--color-text-muted); font-size: 0.9rem; font-weight: 700; color: var(--status-rejected-color);" id="emergency-phone-display-contact">+1-800-555-0199 (Ext 9)</p>
+            </div>
+            <div>
+              <h4 style="font-size: 0.95rem; margin-bottom: 5px;">Location Address</h4>
+              <p style="color: var(--color-text-muted); font-size: 0.9rem;">102 Medical Parkway, Metro City</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Operating Hours Section -->
+        <div class="dash-section" style="margin-bottom: 30px;">
+          <h3 style="margin-bottom: 20px;"><i class="far fa-clock" style="color: var(--color-secondary); margin-right: 10px;"></i>Operating Hours</h3>
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Day</th>
+                <th>OPD Hours</th>
+                <th>Emergency Service</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Monday - Friday</td>
+                <td>08:00 AM - 08:00 PM</td>
+                <td><span class="badge badge-approved">24 Hours Available</span></td>
+              </tr>
+              <tr>
+                <td>Saturday</td>
+                <td>09:00 AM - 04:00 PM</td>
+                <td><span class="badge badge-approved">24 Hours Available</span></td>
+              </tr>
+              <tr>
+                <td>Sunday</td>
+                <td>Closed (Emergencies Only)</td>
+                <td><span class="badge badge-approved">24 Hours Available</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Quick Message Form -->
+      <div class="dash-section">
+        <h3 style="margin-bottom: 20px;"><i class="far fa-envelope-open" style="color: var(--color-accent); margin-right: 10px;"></i>Send Message</h3>
+        <form id="contact-form">
+          <div class="form-group">
+            <label class="form-label" for="contact-name">Full Name</label>
+            <input type="text" id="contact-name" class="form-control" placeholder="John Doe" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="contact-email">Email Address</label>
+            <input type="email" id="contact-email" class="form-control" placeholder="john@example.com" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="contact-subject">Subject</label>
+            <input type="text" id="contact-subject" class="form-control" placeholder="Billing Inquiry, Diagnostic Report, Feedback" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="contact-message">Message Details</label>
+            <textarea id="contact-message" class="form-control" rows="5" placeholder="Write details of your inquiry here..." required></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary" style="width: 100%;">Send Message Details</button>
+        </form>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container footer-grid">
+      <div class="footer-col">
+        <a href="index.html" class="logo" style="color: white; margin-bottom: 20px;">
+          <i class="fas fa-hospital-user" style="color: var(--color-primary);"></i>
+          <span>SmartHospital</span>
+        </a>
+        <p>Smart Hospital is committed to providing outstanding, tech-enabled clinical services. Book, track, and manage your health seamlessly.</p>
+        <div class="social-links">
+          <a href="#"><i class="fab fa-facebook-f"></i></a>
+          <a href="#"><i class="fab fa-twitter"></i></a>
+          <a href="#"><i class="fab fa-linkedin-in"></i></a>
+          <a href="#"><i class="fab fa-instagram"></i></a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h3>Quick Links</h3>
+        <ul class="footer-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="departments.html">Departments</a></li>
+          <li><a href="doctors.html">Doctors</a></li>
+          <li><a href="services.html">Services</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h3>Portals</h3>
+        <ul class="footer-links">
+          <li><a href="patient-login.html">Patient Login</a></li>
+          <li><a href="doctor-login.html">Doctor Login</a></li>
+          <li><a href="admin-login.html">Admin Login</a></li>
+          <li><a href="appointment.html">Book Appointment</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h3>Emergency Info</h3>
+        <ul class="footer-contact">
+          <li>
+            <i class="fas fa-phone-alt"></i>
+            <span id="emergency-phone-footer">+1-800-555-0199</span>
+          </li>
+          <li>
+            <i class="fas fa-envelope"></i>
+            <span id="emergency-email-footer">emergency@smarthospital.com</span>
+          </li>
+          <li>
+            <i class="fas fa-map-marker-alt"></i>
+            <span>102 Medical Parkway, Suite A, Metro City</span>
+          </li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2026 Smart Hospital Management System. All Rights Reserved.</p>
+    </div>
+  </footer>
+
+  <!-- Script Files -->
+  <script src="js/script.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      // Sync emergency info
+      const contacts = db.getEmergencyContacts();
+      if (contacts) {
+        document.getElementById("general-contact-num").innerText = contacts.phone;
+        document.getElementById("emergency-phone-display-contact").innerText = `${contacts.phone} (Ext 9)`;
+        document.getElementById("general-email-address").innerText = contacts.email;
+        document.getElementById("emergency-phone-footer").innerText = contacts.phone;
+        document.getElementById("emergency-email-footer").innerText = contacts.email;
+      }
+
+      // Handle message submission
+      const form = document.getElementById("contact-form");
+      form.addEventListener("submit", (e) => {
+        e.preventDefault();
+        
+        // Mock success submission feedback
+        showToast("Your inquiry message was sent successfully! Our panel will reply shortly.", "success");
+        form.reset();
+      });
+    });
+  </script>
+</body>
+</html>
