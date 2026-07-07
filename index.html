@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Welcome to Smart Hospital Management System. Book quick appointments, consult experienced doctors, and access premium medical services 24/7.">
+  <title>Smart Hospital Management System - Home</title>
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <!-- CSS Stylesheet -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Navigation Bar -->
+  <nav class="navbar" id="site-navbar">
+    <div class="container navbar-container">
+      <a href="index.html" class="logo" id="nav-logo">
+        <i class="fas fa-hospital-user"></i>
+        <span>SmartHospital</span>
+      </a>
+      <ul class="nav-links" id="navbar-links">
+        <li><a href="index.html" class="active">Home</a></li>
+        <li><a href="departments.html">Departments</a></li>
+        <li><a href="doctors.html">Doctors</a></li>
+        <li><a href="services.html">Services</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="appointment.html">Book Appointment</a></li>
+      </ul>
+      <div class="nav-actions">
+        <button class="theme-btn" id="theme-toggler" aria-label="Toggle Dark Mode">
+          <i class="fas fa-moon"></i>
+        </button>
+        <a href="patient-login.html" class="btn btn-outline" id="nav-login-btn">Portal Login</a>
+        <button class="menu-toggle" id="menu-toggler" aria-label="Toggle Navigation Menu">
+          <i class="fas fa-bars"></i>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="hero" id="home-hero">
+    <div class="container hero-grid">
+      <div class="hero-content">
+        <h1>Your Health Is Our <br><span style="color: var(--color-secondary);">Highest Priority</span></h1>
+        <p>Welcome to Smart Hospital, where advanced medical science meets compassionate patient care. Our modern facility provides leading specialists, emergency services, and automated booking portals at your fingertips.</p>
+        <div class="hero-cta">
+          <a href="appointment.html" class="btn btn-primary"><i class="fas fa-calendar-check"></i> Book Appointment</a>
+          <a href="patient-login.html" class="btn btn-secondary"><i class="fas fa-user-injured"></i> Patient Portal</a>
+        </div>
+      </div>
+      <div class="hero-img-container">
+        <!-- SVG Mock representation of modern doctors -->
+        <svg viewBox="0 0 500 400" width="100%" height="auto" class="hero-img" style="background-color: #fff; padding: 20px;">
+          <!-- Background grids -->
+          <circle cx="250" cy="200" r="180" fill="rgba(15, 118, 110, 0.05)" />
+          <!-- Doctor outline simplified representation -->
+          <path d="M180,250 C180,180 320,180 320,250 L320,380 L180,380 Z" fill="rgba(37, 99, 235, 0.1)" stroke="var(--color-secondary)" stroke-width="6"/>
+          <circle cx="250" cy="150" r="45" fill="#f1f5f9" stroke="var(--color-secondary)" stroke-width="6" />
+          <!-- Stethoscope -->
+          <path d="M230,195 Q250,225 270,195 Q270,260 250,265" fill="none" stroke="var(--color-primary)" stroke-width="4" />
+          <circle cx="250" cy="265" r="10" fill="var(--color-accent)" />
+          <!-- Heart Beat line graphic -->
+          <path d="M50,200 L120,200 L135,160 L155,240 L170,185 L185,215 L200,200 L450,200" fill="none" stroke="var(--color-accent)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <!-- Quick Info Row -->
+  <section class="container" style="margin-bottom: 60px;">
+    <div class="quick-stats-row">
+      <div class="quick-stat-card">
+        <div class="quick-stat-icon"><i class="fas fa-phone-alt"></i></div>
+        <div class="quick-stat-info">
+          <h3 id="emergency-phone-display">+1-800-555-0199</h3>
+          <p>Emergency Contact (24/7)</p>
+        </div>
+      </div>
+      <div class="quick-stat-card">
+        <div class="quick-stat-icon" style="background-color: rgba(37, 99, 235, 0.1); color: var(--color-secondary);"><i class="fas fa-clock"></i></div>
+        <div class="quick-stat-info">
+          <h3>24 Hours / 7 Days</h3>
+          <p>Working Hours</p>
+        </div>
+      </div>
+      <div class="quick-stat-card">
+        <div class="quick-stat-icon" style="background-color: rgba(16, 185, 129, 0.1); color: var(--color-accent);"><i class="fas fa-map-marker-alt"></i></div>
+        <div class="quick-stat-info">
+          <h3>102 Medical Parkway</h3>
+          <p>Hospital Location</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Portal Gateways -->
+  <section class="container" style="margin-bottom: 80px;">
+    <div class="section-header">
+      <h2>Role-Based Portals</h2>
+      <p>Log in to access customized controls for scheduling, diagnosis, administrative setup, and histories.</p>
+    </div>
+    <div class="services-grid" style="grid-template-columns: repeat(3, 1fr);">
+      <!-- Patient Portal -->
+      <div class="service-card" style="align-items: center; text-align: center;">
+        <div class="service-icon" style="background-color: rgba(15, 118, 110, 0.1); color: var(--color-primary);"><i class="fas fa-user-injured"></i></div>
+        <h3>Patient Dashboard</h3>
+        <p>Book appointments, view clinical prescriptions, download receipts, and check medical reports.</p>
+        <a href="patient-login.html" class="btn btn-primary" style="width: 100%;">Access Patient Login</a>
+      </div>
+      <!-- Doctor Portal -->
+      <div class="service-card" style="align-items: center; text-align: center;">
+        <div class="service-icon"><i class="fas fa-user-md"></i></div>
+        <h3>Doctor Dashboard</h3>
+        <p>Check scheduled checkups, review patient historical logs, add prescriptions and clinical diagnostics.</p>
+        <a href="doctor-login.html" class="btn btn-secondary" style="width: 100%;">Access Doctor Login</a>
+      </div>
+      <!-- Admin Portal -->
+      <div class="service-card" style="align-items: center; text-align: center;">
+        <div class="service-icon" style="background-color: rgba(16, 185, 129, 0.1); color: var(--color-accent);"><i class="fas fa-user-shield"></i></div>
+        <h3>Admin Dashboard</h3>
+        <p>Manage doctors, edit departments, configure pricing, manage emergency details, and view health stats.</p>
+        <a href="admin-login.html" class="btn btn-accent" style="width: 100%;">Access Admin Login</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Key Departments Grid (First 4) -->
+  <section class="container" style="margin-bottom: 80px;">
+    <div class="section-header">
+      <h2>Medical Specialities</h2>
+      <p>Providing state-of-the-art care across a comprehensive list of specialty departments.</p>
+    </div>
+    <div class="departments-grid" id="departments-container-home">
+      <!-- Will load dynamically via script or default HTML -->
+      <div class="department-card" onclick="location.href='appointment.html?issue=heart%20problems'">
+        <i class="fas fa-heartbeat"></i>
+        <h3>Cardiology</h3>
+        <p>Heart Problems</p>
+      </div>
+      <div class="department-card" onclick="location.href='appointment.html?issue=brain%20and%20nerve%20issues'">
+        <i class="fas fa-brain"></i>
+        <h3>Neurology</h3>
+        <p>Brain & Nerves</p>
+      </div>
+      <div class="department-card" onclick="location.href='appointment.html?issue=bone%20and%20joint%20problems'">
+        <i class="fas fa-bone"></i>
+        <h3>Orthopedics</h3>
+        <p>Bone & Joints</p>
+      </div>
+      <div class="department-card" onclick="location.href='appointment.html?issue=skin%20problems'">
+        <i class="fas fa-allergies"></i>
+        <h3>Dermatology</h3>
+        <p>Skin Care</p>
+      </div>
+    </div>
+    <div style="text-align: center; margin-top: 20px;">
+      <a href="departments.html" class="btn btn-outline">Explore All 10 Departments</a>
+    </div>
+  </section>
+
+  <!-- Emergency Banner -->
+  <section class="container" style="margin-bottom: 80px;">
+    <div class="cta-banner">
+      <div class="cta-banner-content">
+        <h2>In Case of Emergency</h2>
+        <p>If you or someone else requires critical medical attention, call our response helpline instantly.</p>
+        <div class="cta-contact-num" id="emergency-phone-display-banner">
+          <i class="fas fa-ambulance"></i> +1-800-555-0199
+        </div>
+      </div>
+      <a href="contact.html" class="btn btn-outline" style="border-color: white; color: white;">Contact Us Now</a>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container footer-grid">
+      <div class="footer-col">
+        <a href="index.html" class="logo" style="color: white; margin-bottom: 20px;">
+          <i class="fas fa-hospital-user" style="color: var(--color-primary);"></i>
+          <span>SmartHospital</span>
+        </a>
+        <p>Smart Hospital is committed to providing outstanding, tech-enabled clinical services. Book, track, and manage your health seamlessly.</p>
+        <div class="social-links">
+          <a href="#"><i class="fab fa-facebook-f"></i></a>
+          <a href="#"><i class="fab fa-twitter"></i></a>
+          <a href="#"><i class="fab fa-linkedin-in"></i></a>
+          <a href="#"><i class="fab fa-instagram"></i></a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h3>Quick Links</h3>
+        <ul class="footer-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="departments.html">Departments</a></li>
+          <li><a href="doctors.html">Doctors</a></li>
+          <li><a href="services.html">Services</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h3>Portals</h3>
+        <ul class="footer-links">
+          <li><a href="patient-login.html">Patient Login</a></li>
+          <li><a href="doctor-login.html">Doctor Login</a></li>
+          <li><a href="admin-login.html">Admin Login</a></li>
+          <li><a href="appointment.html">Book Appointment</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h3>Emergency Info</h3>
+        <ul class="footer-contact">
+          <li>
+            <i class="fas fa-phone-alt"></i>
+            <span id="emergency-phone-footer">+1-800-555-0199</span>
+          </li>
+          <li>
+            <i class="fas fa-envelope"></i>
+            <span id="emergency-email-footer">emergency@smarthospital.com</span>
+          </li>
+          <li>
+            <i class="fas fa-map-marker-alt"></i>
+            <span>102 Medical Parkway, Suite A, Metro City</span>
+          </li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2026 Smart Hospital Management System. All Rights Reserved.</p>
+    </div>
+  </footer>
+
+  <!-- Script Files -->
+  <script src="js/script.js"></script>
+  <script>
+    // Dynamically display emergency contact from localStorage
+    document.addEventListener("DOMContentLoaded", () => {
+      const contacts = db.getEmergencyContacts();
+      if (contacts) {
+        document.getElementById("emergency-phone-display").innerText = contacts.phone;
+        document.getElementById("emergency-phone-display-banner").innerHTML = `<i class="fas fa-ambulance"></i> ${contacts.phone}`;
+        document.getElementById("emergency-phone-footer").innerText = contacts.phone;
+        document.getElementById("emergency-email-footer").innerText = contacts.email;
+      }
+    });
+  </script>
+</body>
+</html>
