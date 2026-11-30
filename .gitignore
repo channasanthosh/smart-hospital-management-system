@@ -1,0 +1,11 @@
+# Python/Node
+__pycache__/
+*.py[cod]
+*.db
+*.sqlite3
+.env
+backend/uploads/
+frontend/node_modules/
+frontend/dist/
+.venv/
+venv/
